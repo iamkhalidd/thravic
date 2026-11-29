@@ -89,37 +89,45 @@ async def _init_connection(conn: asyncpg.Connection) -> None:
     )
 
 
-def _prepare_dsn(raw: str) -> tuple[str, bool]:
-    """Strip libpq-only SSL parameters and report whether TLS is required.
+def _prepare_dsn(raw: str) -> tuple[str, bool | None]:
+    """Strip libpq-only SSL parameters and report what the DSN asks for TLS.
 
     Neon connection strings carry `?sslmode=require&channel_binding=require`.
     asyncpg has no `sslmode` argument and would forward unknown keys to the server
     as runtime settings, which Postgres rejects. TLS is configured explicitly via
     the `ssl` argument instead, so these are removed from the DSN here.
 
-    Returns `(dsn, ssl_required)`.
+    Returns `(dsn, ssl_required)`: True when the DSN requires TLS, False when it
+    says `sslmode=disable` (e.g. a Postgres on the same private network), and
+    None when it does not say.
     """
     parsed = urlparse(raw)
     if not parsed.query:
-        return raw, False
+        return raw, None
 
     params = parse_qs(parsed.query, keep_blank_values=True)
     sslmode = (params.pop("sslmode", [""] ) or [""])[0].lower()
     params.pop("channel_binding", None)
 
-    ssl_required = sslmode in ("require", "verify-ca", "verify-full")
+    ssl_required: bool | None = None
+    if sslmode in ("require", "verify-ca", "verify-full"):
+        ssl_required = True
+    elif sslmode == "disable":
+        ssl_required = False
 
     remaining = urlencode({k: v[0] for k, v in params.items()})
     cleaned = urlunparse(parsed._replace(query=remaining))
     return cleaned, ssl_required
 
 
-def _ssl_setting(ssl_required: bool) -> Any:
+def _ssl_setting(ssl_required: bool | None) -> Any:
     """Mirror `pg`'s behaviour (`ssl: { rejectUnauthorized: false }` in production).
 
     TLS is used when the DSN asks for it, or in production — which is exactly when
-    the Express backend enables it.
+    the Express backend enables it. An explicit `sslmode=disable` always wins.
     """
+    if ssl_required is False:
+        return False
     if not ssl_required and not get_settings().is_production:
         return None
 
