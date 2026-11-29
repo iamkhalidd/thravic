@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { Sparkles, X, ArrowUp, ArrowRight, RotateCcw } from 'lucide-react';
 import { useDomain } from '@/contexts/DomainContext';
@@ -239,7 +240,9 @@ export function AskThravic({ pathname }: { pathname: string }) {
                 <span>Ask{isNarrow ? '' : ' Thravic'}</span>
             </button>
 
-            {open && (
+            {/* Rendered into <body>: the top bar's backdrop-filter would otherwise become
+                the containing block for this fixed panel and squeeze it to the bar's height. */}
+            {open && typeof document !== 'undefined' && createPortal(
                 <aside
                     id="ask-thravic"
                     role="dialog"
@@ -368,7 +371,8 @@ export function AskThravic({ pathname }: { pathname: string }) {
                             </div>
                         </form>
                     )}
-                </aside>
+                </aside>,
+                document.body,
             )}
         </>
     );

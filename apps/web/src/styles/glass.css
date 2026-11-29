@@ -518,7 +518,7 @@
 [data-theme="light"] .dash-glass :is(.dash-control, .dash-site-picker) { border-color: rgba(120, 50, 20, .14) !important; }
 
 /* Panels that hold long text or forms: mostly solid (Ask Thravic panel, account menu) */
-.dash-glass #ask-thravic,
+body:has(.dash-glass) #ask-thravic,
 body:has(.dash-glass) .account-menu {
   background: var(--glass-solid-bg) !important;
   border-color: var(--glass-line) !important;
