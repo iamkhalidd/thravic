@@ -4,6 +4,7 @@ import '@/styles/glass.css';
 import { ToastProvider, RouteErrorBoundary } from '@/components';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import SiteTracker from '@/components/SiteTracker';
+import WinterEffect from '@/components/WinterEffect';
 import { ALLOW_INDEXING, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_URL } from '@/lib/site';
 
 // thravic.com's own tracking ID. Only the production deploy loads the script,
@@ -134,6 +135,7 @@ export default function RootLayout({
                         </RouteErrorBoundary>
                     </ToastProvider>
                 </ThemeProvider>
+                <WinterEffect />
                 {TRACK_THIS_SITE && (
                     <SiteTracker
                         trackingId={TRACKING_ID}
