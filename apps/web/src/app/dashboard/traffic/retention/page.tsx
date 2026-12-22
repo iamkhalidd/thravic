@@ -15,7 +15,7 @@ function weekLabel(iso: string): string {
     return new Date(`${iso}T00:00:00Z`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', timeZone: 'UTC' });
 }
 
-/** A stronger orange for a higher share; 40% and up is full strength. */
+/** A stronger blue for a higher share; 40% and up is full strength. */
 function cellAlpha(percent: number): number {
     return Math.min(percent / 40, 1) * 0.8 + 0.1;
 }
@@ -119,7 +119,7 @@ export default function RetentionPage() {
                                         <tbody>
                                             {data.cohorts.map(cohort => (
                                                 <tr key={cohort.week}>
-                                                    <th scope="row" style={{ fontWeight: 400, color: 'var(--color-text-primary)', fontSize: '0.8125rem', paddingRight: 8 }}>
+                                                    <th scope="row" style={{ fontWeight: 400, color: 'var(--color-text-primary)', fontSize: '0.875rem', paddingRight: 8 }}>
                                                         Week of {weekLabel(cohort.week)}
                                                     </th>
                                                     <td className="people">{cohort.visitors.toLocaleString()}</td>

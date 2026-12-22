@@ -104,7 +104,7 @@ export default function ReportsPage() {
                                 <div style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)' }}>
                                     {dataset.name}
                                 </div>
-                                <div style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)', marginTop: 2 }}>
+                                <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', marginTop: 2 }}>
                                     {dataset.description}
                                 </div>
                             </div>
@@ -112,7 +112,7 @@ export default function ReportsPage() {
                                 onClick={() => handleDownload(dataset.type)}
                                 disabled={!selectedDomainId || downloading !== null}
                                 className="btn btn-secondary"
-                                style={{ padding: '6px 12px', fontSize: '0.8125rem', cursor: downloading ? 'wait' : undefined, flexShrink: 0 }}
+                                style={{ padding: '6px 12px', fontSize: '0.875rem', cursor: downloading ? 'wait' : undefined, flexShrink: 0 }}
                             >
                                 {downloading === dataset.type
                                     ? <Loader size={14} style={{ animation: 'spin 1s linear infinite' }} />

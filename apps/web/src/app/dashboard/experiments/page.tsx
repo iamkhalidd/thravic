@@ -20,7 +20,7 @@ import {
 const STATUS_BADGE: Record<ExperimentStatus, { label: string; className: string }> = {
     draft: { label: 'Draft', className: 'badge' },
     active: { label: 'Running', className: 'badge badge-success' },
-    ended: { label: 'Ended', className: 'badge badge-orange' },
+    ended: { label: 'Ended', className: 'badge badge-brand' },
 };
 
 const VERDICT_TEXT: Record<ExperimentResult['status'], string> = {
@@ -234,7 +234,7 @@ export default function ExperimentsPage() {
 
             {message && (
                 <p role={message.type === 'error' ? 'alert' : 'status'} style={{
-                    margin: 0, fontSize: '0.8125rem',
+                    margin: 0, fontSize: '0.875rem',
                     color: message.type === 'success' ? 'var(--color-success)' : 'var(--color-error)',
                 }}>
                     {message.text}
@@ -307,7 +307,7 @@ export default function ExperimentsPage() {
                                         <Plus size={16} /> Add version
                                     </button>
                                 )}
-                                <span style={{ fontSize: '0.8125rem', color: totalWeight === 100 ? 'var(--color-text-secondary)' : 'var(--color-warning)' }}>
+                                <span style={{ fontSize: '0.875rem', color: totalWeight === 100 ? 'var(--color-text-secondary)' : 'var(--color-warning)' }}>
                                     {totalWeight === 100 ? 'Shares add up to 100%.' : `Shares add up to ${totalWeight}%. They are scaled to 100%.`}
                                 </span>
                             </div>
@@ -356,7 +356,7 @@ export default function ExperimentsPage() {
                                             </td>
                                             <td><span className={badge.className}>{badge.label}</span></td>
                                             <td>{experiment.goal_event ? <code>{experiment.goal_event}</code> : <span className="muted">Not set</span>}</td>
-                                            <td style={{ fontSize: '0.8125rem' }}>
+                                            <td style={{ fontSize: '0.875rem' }}>
                                                 {stored?.status === 'winner' && stored.winner
                                                     ? <span style={{ color: 'var(--color-success)', fontWeight: 500 }}>
                                                         {experiment.variants.find(v => v.id === stored.winner)?.name || stored.winner} wins
@@ -463,7 +463,7 @@ function ResultsView({ experiment, results }: { experiment: Experiment; results:
                 </span>
             </div>
             {!results.splitOk && (
-                <div role="alert" style={{ margin: '0 20px 12px', padding: '8px 12px', borderRadius: 8, fontSize: '0.8125rem', background: 'var(--color-warning-bg)', color: 'var(--color-warning)' }}>
+                <div role="alert" style={{ margin: '0 20px 12px', padding: '8px 12px', borderRadius: 8, fontSize: '0.875rem', background: 'var(--color-warning-bg)', color: 'var(--color-warning)' }}>
                     Visitors are not split the way the shares ask. Something may be stopping one version from loading, so do not trust these results until it is fixed.
                 </div>
             )}
@@ -516,7 +516,7 @@ function ResultsView({ experiment, results }: { experiment: Experiment; results:
 }
 
 const labelStyle: React.CSSProperties = {
-    display: 'block', fontSize: '0.8125rem', fontWeight: 500,
+    display: 'block', fontSize: '0.875rem', fontWeight: 500,
     color: 'var(--color-text-secondary)', marginBottom: '4px',
 };
 

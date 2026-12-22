@@ -98,7 +98,7 @@ export default function TrackingPage() {
             {selectedDomain?.paused && (
                 <div role="status" className="card" style={{ borderColor: 'var(--color-warning)', padding: '14px 20px' }}>
                     <div style={{ fontWeight: 600, fontSize: '0.875rem', marginBottom: 4, color: 'var(--color-warning)' }}>This site is paused</div>
-                    <div style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
                         The account&apos;s plan covers fewer websites than it has, so this one isn&apos;t
                         collecting new data. Everything already collected is kept.
                         {selectedDomain.isOwner
@@ -154,24 +154,11 @@ export default function TrackingPage() {
                                     id={id}
                                     type="button"
                                     role="switch"
-                                    aria-checked={on}
+                                    className="switch"
+                                    aria-checked={on && !locked}
                                     disabled={locked || saving !== null}
                                     onClick={() => toggle(item.key)}
-                                    style={{
-                                        width: '40px', height: '22px', flexShrink: 0,
-                                        borderRadius: '11px', border: '1px solid var(--color-border)',
-                                        background: on && !locked ? 'var(--color-text-primary)' : 'var(--color-bg-tertiary)',
-                                        position: 'relative', cursor: locked ? 'not-allowed' : 'pointer',
-                                        opacity: locked ? 0.5 : 1, transition: 'background 150ms ease',
-                                    }}
-                                >
-                                    <span style={{
-                                        position: 'absolute', top: '2px', left: on && !locked ? '20px' : '2px',
-                                        width: '16px', height: '16px', borderRadius: '50%',
-                                        background: on && !locked ? 'var(--color-bg-primary)' : 'var(--color-text-muted)',
-                                        transition: 'left 150ms ease',
-                                    }} />
-                                </button>
+                                />
                             </div>
                         );
                     })}
@@ -189,7 +176,7 @@ export default function TrackingPage() {
                                 Replays of visits, with visitor consent, a share of visits and a daily limit. Typed values are never recorded.
                             </div>
                         </div>
-                        <Link href="/dashboard/sessions" className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8125rem' }}>Manage on Sessions</Link>
+                        <Link href="/dashboard/sessions" className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.875rem' }}>Manage on Sessions</Link>
                     </div>
                 </div>
             </ChartCard>
@@ -257,7 +244,7 @@ export default function TrackingPage() {
                                                             {new Date(v.startedAt).toLocaleString()}{v.country ? ` · ${v.country}` : ''} · {v.userAgent || 'no browser name'}
                                                         </div>
                                                     </td>
-                                                    <td style={{ fontSize: '0.8125rem' }}>{v.reasons.map(r => BOT_REASONS[r] ?? r).join(', ')}</td>
+                                                    <td style={{ fontSize: '0.875rem' }}>{v.reasons.map(r => BOT_REASONS[r] ?? r).join(', ')}</td>
                                                     <td className="num">{v.pageviews}</td>
                                                 </tr>
                                             ))}
@@ -285,5 +272,5 @@ const rowStyle: React.CSSProperties = {
 };
 
 const descriptionStyle: React.CSSProperties = {
-    fontSize: '0.8125rem', color: 'var(--color-text-secondary)', marginTop: 2,
+    fontSize: '0.875rem', color: 'var(--color-text-secondary)', marginTop: 2,
 };

@@ -126,7 +126,7 @@ export function AnalystPanel({ domainId }: { domainId: string }) {
                 title="Why did it change?"
                 subtitle="Ask about a drop or a jump, and see which pages, sources, devices or countries are behind it"
                 action={usage ? (
-                    <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', whiteSpace: 'nowrap' }}>
                         {usage.left} question{usage.left === 1 ? '' : 's'} left today
                     </span>
                 ) : undefined}
@@ -147,7 +147,7 @@ export function AnalystPanel({ domainId }: { domainId: string }) {
                     </button>
                 </form>
 
-                <div style={{ marginTop: 10, fontSize: '0.8125rem' }}>
+                <div style={{ marginTop: 10, fontSize: '0.875rem' }}>
                     {!picker ? (
                         <button type="button" onClick={() => setPicker(true)} style={linkButton}>
                             Or pick a number to explain
@@ -200,13 +200,13 @@ export function AnalystPanel({ domainId }: { domainId: string }) {
                         ) : (
                             <>
                                 <div>
-                                    <p style={{ margin: 0, fontWeight: 600, fontSize: '0.9375rem' }}>{answer.cause}</p>
+                                    <p style={{ margin: 0, fontWeight: 600, fontSize: '1rem' }}>{answer.cause}</p>
                                     {answer.explanation && (
                                         <p style={{ margin: '6px 0 0', fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
                                             {answer.explanation}
                                         </p>
                                     )}
-                                    <p style={{ margin: '8px 0 0', fontSize: '0.8125rem', fontVariantNumeric: 'tabular-nums' }}>
+                                    <p style={{ margin: '8px 0 0', fontSize: '0.875rem', fontVariantNumeric: 'tabular-nums' }}>
                                         <span style={{ color: 'var(--color-text-muted)' }}>Whole site:</span>{' '}
                                         {fmtValue(answer.headline.before, isRate)} → {fmtValue(answer.headline.now, isRate)}{' '}
                                         ({fmtDelta(answer.headline.delta, isRate)}
@@ -217,10 +217,10 @@ export function AnalystPanel({ domainId }: { domainId: string }) {
                                 {answer.fixes.length > 0 && (
                                     <div style={{
                                         padding: '8px 12px', background: 'var(--color-bg-tertiary)',
-                                        borderRadius: 'var(--radius-md)', borderLeft: '3px solid var(--color-accent-primary)',
+                                        borderRadius: 'var(--radius-md)',
                                     }}>
                                         <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>What to try</span>
-                                        <ul style={{ margin: '4px 0 0', paddingLeft: 18, fontSize: '0.8125rem' }}>
+                                        <ul style={{ margin: '4px 0 0', paddingLeft: 18, fontSize: '0.875rem' }}>
                                             {answer.fixes.map(fix => <li key={fix}>{fix}</li>)}
                                         </ul>
                                     </div>
@@ -247,7 +247,7 @@ export function AnalystPanel({ domainId }: { domainId: string }) {
                                                             {seg.unusual && (
                                                                 <span
                                                                     title="Moved unlike the rest of the site"
-                                                                    style={{ marginLeft: 6, fontSize: 12, color: 'var(--color-warning, #d97706)' }}
+                                                                    style={{ marginLeft: 6, fontSize: 12, color: 'var(--color-warning)' }}
                                                                 >
                                                                     unusual
                                                                 </span>
@@ -269,7 +269,7 @@ export function AnalystPanel({ domainId }: { domainId: string }) {
                                         {answer.evidence.map(item => {
                                             const Icon = EVIDENCE_ICON[item.kind] ?? Bug;
                                             return (
-                                                <li key={item.subject} style={{ display: 'flex', gap: 10, fontSize: '0.8125rem' }}>
+                                                <li key={item.subject} style={{ display: 'flex', gap: 10, fontSize: '0.875rem' }}>
                                                     <Icon size={15} aria-hidden="true" style={{ color: 'var(--color-text-muted)', flexShrink: 0, marginTop: 2 }} />
                                                     <span style={{ minWidth: 0 }}>
                                                         <Link href={item.link}>{item.subject}</Link>
@@ -283,7 +283,7 @@ export function AnalystPanel({ domainId }: { domainId: string }) {
                                 )}
 
                                 {answer.recordings.length > 0 && (
-                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', fontSize: '0.8125rem' }}>
+                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', fontSize: '0.875rem' }}>
                                         {answer.recordings.map((id, i) => (
                                             <Link key={id} href={`/dashboard/sessions?recording=${id}`}
                                                 style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>

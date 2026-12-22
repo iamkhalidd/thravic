@@ -39,7 +39,7 @@ export function AppInstallation({ init }: { init: string }) {
                             border: setup === id ? '1px solid var(--color-border)' : '1px solid transparent',
                             borderRadius: 'var(--radius-sm)',
                             color: setup === id ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
-                            cursor: 'pointer', fontSize: '0.8125rem', fontWeight: setup === id ? 600 : 400,
+                            cursor: 'pointer', fontSize: '0.875rem', fontWeight: setup === id ? 600 : 400,
                         }}
                     >
                         {label}
@@ -73,7 +73,7 @@ export function AppInstallation({ init }: { init: string }) {
                 {/* New tab, so the tracking ID and the verify button stay where they are */}
                 <a href="/docs/react-native" target="_blank" rel="noopener" style={{
                     display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 'var(--space-sm)',
-                    fontSize: '0.8125rem', color: 'var(--color-accent-primary)',
+                    fontSize: '0.875rem', color: 'var(--color-accent-primary)',
                 }}>
                     Full setup guide: Expo Router, custom events, opt-out <ExternalLink size={13} />
                 </a>
@@ -92,7 +92,7 @@ function Snippet({ label, code }: { label: string; code: string }) {
 
     return (
         <div style={{ marginBottom: 'var(--space-md)' }}>
-            <div style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-text-secondary)', marginBottom: 6 }}>{label}</div>
+            <div style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-secondary)', marginBottom: 6 }}>{label}</div>
             <div style={{ position: 'relative' }}>
                 <pre style={{
                     margin: 0, background: 'var(--color-bg-primary)',
@@ -105,7 +105,7 @@ function Snippet({ label, code }: { label: string; code: string }) {
                 <button
                     onClick={copy}
                     className="btn btn-secondary"
-                    style={{ position: 'absolute', top: 8, right: 8, padding: '4px 10px', fontSize: '0.8rem' }}
+                    style={{ position: 'absolute', top: 8, right: 8, padding: '4px 12px', fontSize: '0.875rem' }}
                 >
                     {copied ? <Check size={14} /> : <Copy size={14} />}
                     {copied ? 'Copied' : 'Copy'}

@@ -24,6 +24,8 @@ interface StatCardProps {
     /** Makes the tile a toggle (e.g. picks the metric a chart shows). */
     onSelect?: () => void;
     selected?: boolean;
+    /** Draws a plain tile in the solid brand blue (the lead number of a page). */
+    highlight?: boolean;
 }
 
 /** ↑ 14% in green when the change is good, red when it is bad. */
@@ -43,7 +45,7 @@ export function ChangeChip({ change, lowerIsBetter }: { change: number; lowerIsB
 }
 
 /** One stat tile for every page: label, value, optional change and hint. */
-export function StatCard({ label, value, change, lowerIsBetter, hint, info, dot, loading, onSelect, selected }: StatCardProps) {
+export function StatCard({ label, value, change, lowerIsBetter, hint, info, dot, loading, onSelect, selected, highlight }: StatCardProps) {
     if (loading) {
         return (
             <div className="card stat-card" aria-busy="true">
@@ -74,5 +76,5 @@ export function StatCard({ label, value, change, lowerIsBetter, hint, info, dot,
             </button>
         );
     }
-    return <div className="card stat-card">{body}</div>;
+    return <div className={`card stat-card${highlight ? ' is-lead' : ''}`}>{body}</div>;
 }

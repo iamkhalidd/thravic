@@ -16,7 +16,6 @@ titles added to the report; without a model they fall back to the rules.
 
 from __future__ import annotations
 
-import html
 import io
 import unicodedata
 from datetime import UTC, datetime, timedelta
@@ -24,6 +23,7 @@ from typing import Any
 
 from ..db import query, query_one
 from ..logging import create_logger
+from .email_template import FONT, details, document, esc, heading, paragraph, theme_from
 from .event_service import URL_PATH_SQL
 from .insight_facts import pct_change
 from .session_service import LEGACY_SOURCE_TYPES
@@ -602,80 +602,63 @@ def pdf_filename(data: dict[str, Any]) -> str:
 # ── Email ────────────────────────────────────────────────────────────────────
 
 
-def _e(value: Any) -> str:
-    return html.escape(str(value))
-
-
 def render_email(
     data: dict[str, Any], brand: dict[str, Any], logo_url: str | None
 ) -> tuple[str, str, str]:
-    """`(subject, html, text)`: a light, white-label email; the PDF is attached."""
-    accent = brand.get("color") or "#111827"
+    """`(subject, html, text)`: our email layout in the agency's own colour and
+    name, with nothing of ours in it; the PDF is attached."""
+    theme = theme_from(brand.get("color") or "#111827")
     agency = brand.get("name") or ""
     subject = f"{data['site']}: your {data['periodLabel']} report"
-    font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+    name_style = (
+        f"font-family:{FONT};font-size:20px;line-height:28px;font-weight:600;"
+    )
 
+    top = ""
     if logo_url:
-        header = (f'<img src="{_e(logo_url)}" alt="{_e(agency)}" height="40" '
-                  'style="display:block;border:0;height:40px;width:auto;">')
-    else:
-        header = (f'<div style="font-family:{font};font-size:18px;font-weight:700;'
-                  f'color:{_e(accent)};">{_e(agency)}</div>')
+        # A logo is usually drawn for white, so it gets a white plate on the card.
+        top = (
+            '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+            '<td bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-radius:8px;'
+            f'padding:8px 12px;{name_style}color:#111111;">'
+            f'<img src="{esc(logo_url)}" alt="{esc(agency)}" height="40" '
+            'style="display:block;border:0;height:40px;width:auto;max-width:240px;">'
+            "</td></tr></table>"
+        )
+    elif agency:
+        top = f'<div style="{name_style}color:{theme.ink};">{esc(agency)}</div>'
+    if top:
+        top = (
+            '<tr><td class="top" style="padding:40px 40px 8px;word-break:break-word;">'
+            f"{top}</td></tr>"
+        )
 
-    def stat(label: str, value: str) -> str:
-        return (f'<td style="padding:12px;background:#f6f7f9;border-radius:8px;'
-                f'font-family:{font};">'
-                f'<div style="font-size:11px;color:#5a626e;text-transform:uppercase;">'
-                f'{_e(label)}</div><div style="font-size:20px;font-weight:700;color:#111827;">'
-                f'{_e(value)}</div></td>')
-
-    stats = "".join([
-        stat("Visitors", _n(data["visitors"])),
-        '<td width="8"></td>',
-        stat("Page views", _n(data["pageviews"])),
-        '<td width="8"></td>',
-        stat("Conversions", _n(data["conversions"])),
-    ])
-    sentences = "".join(
-        f'<p style="margin:0 0 12px;font-family:{font};font-size:15px;line-height:1.6;'
-        f'color:#28303a;">{_e(s)}</p>'
-        for s in data.get("summary") or []
-    )
-    powered = (
-        f'<p style="margin:24px 0 0;font-family:{font};font-size:11px;color:#9aa0a8;">'
-        "Powered by Thravic</p>"
-        if brand.get("showPoweredBy", True)
-        else ""
-    )
-    body = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{_e(subject)}</title></head>
-<body style="margin:0;padding:0;background:#ffffff;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-<td align="center" style="padding:32px 16px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-  style="max-width:560px;">
-<tr><td style="padding-bottom:16px;border-bottom:3px solid {_e(accent)};">{header}</td></tr>
-<tr><td style="padding-top:24px;">
-<h1 style="margin:0 0 4px;font-family:{font};font-size:22px;color:#111827;">{_e(data['site'])}</h1>
-<p style="margin:0 0 20px;font-family:{font};font-size:14px;color:#5a626e;">
-Monthly report &middot; {_e(data['periodLabel'])}</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-  style="margin-bottom:20px;"><tr>{stats}</tr></table>
-{sentences}
-<p style="margin:16px 0 0;font-family:{font};font-size:14px;color:#5a626e;">
-The full report is attached as a PDF.</p>
-{powered}
-</td></tr></table></td></tr></table></body></html>"""
+    powered = brand.get("showPoweredBy", True)
+    blocks = [
+        heading(data["site"], theme=theme),
+        paragraph(f"Monthly report, {esc(data['periodLabel'])}", muted=True, theme=theme),
+        details(
+            [("Visitors", _n(data["visitors"])), ("Page views", _n(data["pageviews"])),
+             ("Conversions", _n(data["conversions"]))],
+            theme=theme,
+        ),
+        *(paragraph(esc(s), theme=theme) for s in data.get("summary") or []),
+        paragraph("The full report is attached as a PDF.", bold=True,
+                  gap=16 if powered else 0, theme=theme),
+    ]
+    if powered:
+        blocks.append(
+            paragraph("Powered by Thravic", small=True, muted=True, gap=0, theme=theme)
+        )
+    body = document(subject=subject, top_html=top, inner_html="".join(blocks), theme=theme)
 
     text = "\n\n".join(
-        [f"{data['site']} - monthly report, {data['periodLabel']}",
+        [f"{data['site']}\nMonthly report, {data['periodLabel']}",
          f"Visitors: {_n(data['visitors'])}  Page views: {_n(data['pageviews'])}  "
          f"Conversions: {_n(data['conversions'])}",
          *(data.get("summary") or []),
          "The full report is attached as a PDF."]
-        + (["Powered by Thravic"] if brand.get("showPoweredBy", True) else [])
+        + (["Powered by Thravic"] if powered else [])
     )
     return subject, body, text
 

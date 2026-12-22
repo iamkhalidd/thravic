@@ -27,7 +27,7 @@ interface Subscription {
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString();
 
-const PIE_COLORS = ['var(--brand)', 'var(--chart-1)', 'var(--chart-3)', 'var(--color-text-muted)'];
+const PIE_COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--color-text-muted)'];
 
 export default function SubscriptionsPage() {
     const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);

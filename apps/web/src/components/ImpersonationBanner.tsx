@@ -53,38 +53,37 @@ function ImpersonationBannerInner() {
             style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.75rem',
-                padding: '0.625rem 1.25rem',
-                background: 'rgba(239,68,68,0.15)',
-                borderBottom: '2px solid #ef4444',
-                color: '#fca5a5',
+                gap: '12px',
+                padding: '8px 32px',
+                background: 'var(--color-danger-bg)',
+                borderBottom: '1px solid var(--color-danger)',
+                color: 'var(--color-danger)',
                 fontSize: '0.875rem',
                 zIndex: 70,
                 position: 'relative',
             }}
         >
-            <ShieldAlert size={16} style={{ flexShrink: 0, color: '#f87171' }} />
+            <ShieldAlert size={16} style={{ flexShrink: 0 }} />
             <span style={{ flex: 1 }}>
-                <strong style={{ color: '#fca5a5' }}>Admin Session</strong>
-                {' — '}Viewing as <strong>{impersonating}</strong>. Actions performed here affect this user&apos;s account.
+                <strong>Admin session.</strong> Viewing as <strong>{impersonating}</strong>. Actions performed here affect this user&apos;s account.
             </span>
             <button
                 onClick={handleExit}
                 style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.25rem',
-                    padding: '0.25rem 0.75rem',
-                    background: 'rgba(239,68,68,0.25)',
-                    border: '1px solid #ef4444',
-                    borderRadius: '0.375rem',
-                    color: '#fca5a5',
+                    gap: '4px',
+                    padding: '4px 12px',
+                    background: 'transparent',
+                    border: '1px solid var(--color-danger)',
+                    borderRadius: 'var(--radius-md)',
+                    color: 'var(--color-danger)',
                     cursor: 'pointer',
-                    fontSize: '0.8125rem',
+                    fontSize: '0.875rem',
                     fontWeight: 600,
                 }}
             >
-                <X size={14} /> Exit Session
+                <X size={14} /> Exit session
             </button>
         </div>
     );

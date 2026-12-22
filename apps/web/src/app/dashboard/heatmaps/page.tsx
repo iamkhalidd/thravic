@@ -55,10 +55,10 @@ async function getHeatmap(domainId: string, type: 'click' | 'scroll', page: stri
 // Color gradient for heatmap
 function getHeatmapColor(intensity: number): string {
     // intensity is 0-1
-    if (intensity < 0.25) return 'rgba(0, 100, 255, 0.4)';
-    if (intensity < 0.5) return 'rgba(0, 255, 100, 0.5)';
-    if (intensity < 0.75) return 'rgba(255, 255, 0, 0.6)';
-    return 'rgba(255, 50, 0, 0.8)';
+    if (intensity < 0.25) return 'rgba(250, 205, 120, 0.45)';
+    if (intensity < 0.5) return 'rgba(246, 164, 72, 0.6)';
+    if (intensity < 0.75) return 'rgba(228, 98, 30, 0.72)';
+    return 'rgba(200, 50, 12, 0.9)';
 }
 
 
@@ -205,7 +205,7 @@ export default function HeatmapsPage() {
                                 {pages.map(page => {
                                     const active = selectedPage === page.path;
                                     return (
-                                        <li key={page.path}>
+                                        <li key={page.path} className={active ? 'is-selected' : undefined}>
                                             <button
                                                 type="button"
                                                 onClick={() => setSelectedPage(page.path)}
@@ -216,15 +216,14 @@ export default function HeatmapsPage() {
                                                     alignItems: 'center',
                                                     justifyContent: 'space-between',
                                                     gap: 12,
-                                                    padding: '8px 20px',
+                                                    padding: '8px 24px',
                                                     minHeight: 36,
-                                                    background: active ? 'var(--color-bg-hover)' : 'transparent',
+                                                    background: 'transparent',
                                                     border: 'none',
                                                     borderBottom: '1px solid var(--color-border)',
-                                                    boxShadow: active ? 'inset 2px 0 0 var(--color-text-primary)' : 'none',
                                                     textAlign: 'left',
                                                     cursor: 'pointer',
-                                                    fontSize: '0.8125rem',
+                                                    fontSize: '0.875rem',
                                                     color: 'var(--color-text-primary)',
                                                     fontWeight: active ? 500 : 400,
                                                 }}
@@ -249,7 +248,7 @@ export default function HeatmapsPage() {
                             title={heatmapType === 'click' ? 'Click heatmap' : 'Scroll depth'}
                             subtitle={selectedPage ?? undefined}
                             action={
-                                <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
+                                <span style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                                     {(heatmapData?.totalInteractions || 0).toLocaleString()} interactions · {(heatmapData?.uniqueVisitors || 0).toLocaleString()} visitors
                                 </span>
                             }
@@ -370,8 +369,11 @@ export default function HeatmapsPage() {
                                     width: '150px',
                                     height: '8px',
                                     borderRadius: 'var(--radius-full)',
-                                    background: 'linear-gradient(to right, rgba(0,100,255,0.4), rgba(0,255,100,0.5), rgba(255,255,0,0.6), rgba(255,50,0,0.8))'
-                                }} />
+                                    display: 'flex',
+                                    overflow: 'hidden',
+                                }}>
+                                    {[0, 0.25, 0.5, 0.75].map(step => <span key={step} style={{ flex: 1, background: getHeatmapColor(step) }} />)}
+                                </div>
                                 <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>High</span>
                             </div>
                         </ChartCard>

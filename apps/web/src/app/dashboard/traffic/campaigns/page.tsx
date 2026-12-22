@@ -74,16 +74,16 @@ export default function CampaignsPage() {
                     aria-label="Search campaigns"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    style={{ width: 200, maxWidth: '100%', padding: '6px 10px 6px 30px', fontSize: '0.8125rem' }}
+                    style={{ width: 200, maxWidth: '100%', padding: '6px 10px 6px 30px', fontSize: '0.875rem' }}
                 />
             </label>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
                 Sort by
                 <select
                     className="input"
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as SortKey)}
-                    style={{ width: 'auto', padding: '6px 10px', fontSize: '0.8125rem', cursor: 'pointer' }}
+                    style={{ width: 'auto', padding: '6px 10px', fontSize: '0.875rem', cursor: 'pointer' }}
                 >
                     {SORT_OPTIONS.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
                 </select>

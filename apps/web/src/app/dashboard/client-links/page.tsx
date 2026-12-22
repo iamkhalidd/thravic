@@ -10,7 +10,7 @@ import { ChartCard } from '@/components/ChartCard';
 import { UpgradeGate } from '@/components/UpgradeGate';
 
 const labelStyle: CSSProperties = {
-    display: 'block', fontSize: '0.8125rem', fontWeight: 500, marginBottom: 6, color: 'var(--color-text-primary)',
+    display: 'block', fontSize: '0.875rem', fontWeight: 500, marginBottom: 6, color: 'var(--color-text-primary)',
 };
 
 const EXPIRY_CHOICES: { days: number | null; label: string }[] = [
@@ -168,11 +168,11 @@ export default function ClientLinksPage() {
 
                 {created && (
                     <div role="status" style={{ marginTop: 16, padding: 12, border: '1px solid var(--color-border)', borderRadius: 8 }}>
-                        <div style={{ fontSize: '0.8125rem', fontWeight: 500, marginBottom: 8 }}>
+                        <div style={{ fontSize: '0.875rem', fontWeight: 500, marginBottom: 8 }}>
                             Copy this address now: for safety it won&apos;t be shown again.
                         </div>
                         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                            <input className="input" readOnly value={created} onFocus={e => e.target.select()} style={{ flex: '1 1 280px', minWidth: 0, fontFamily: 'monospace', fontSize: '0.8125rem' }} />
+                            <input className="input" readOnly value={created} onFocus={e => e.target.select()} style={{ flex: '1 1 280px', minWidth: 0, fontFamily: 'monospace', fontSize: '0.875rem' }} />
                             <button type="button" className="btn btn-secondary" onClick={copy}>
                                 {copied ? <Check size={14} /> : <Copy size={14} />}
                                 {copied ? 'Copied' : 'Copy'}
@@ -185,7 +185,7 @@ export default function ClientLinksPage() {
                 )}
 
                 {error && (
-                    <p role="alert" style={{ fontSize: '0.8125rem', color: 'var(--color-error)', margin: '12px 0 0' }}>{error}</p>
+                    <p role="alert" style={{ fontSize: '0.875rem', color: 'var(--color-error)', margin: '12px 0 0' }}>{error}</p>
                 )}
             </ChartCard>
 

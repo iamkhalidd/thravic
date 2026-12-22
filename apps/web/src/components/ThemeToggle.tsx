@@ -13,34 +13,18 @@ export function ThemeToggle({ className }: { className?: string }) {
   }, []);
 
   if (!mounted) {
-    return <div style={{ width: '32px', height: '32px', flexShrink: 0 }} />;
+    return <div style={{ width: 40, height: 40, flexShrink: 0 }} />;
   }
 
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
   };
 
+  const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+
   return (
-    <button
-      className={className}
-      onClick={toggleTheme}
-      title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: '32px',
-        height: '32px',
-        borderRadius: '8px',
-        border: '1px solid var(--color-border)',
-        background: 'var(--color-bg-card)',
-        color: 'var(--color-text-secondary)',
-        cursor: 'pointer',
-        transition: 'all 0.2s ease',
-        flexShrink: 0,
-      }}
-    >
-      {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+    <button type="button" className={`icon-btn ${className ?? ''}`} onClick={toggleTheme} title={label} aria-label={label}>
+      {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
     </button>
   );
 }

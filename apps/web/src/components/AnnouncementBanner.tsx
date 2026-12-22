@@ -13,9 +13,9 @@ interface Announcement {
 const DISMISS_KEY = 'tf_announcement_dismissed';
 
 const SEVERITY_STYLES: Record<Severity, { bg: string; border: string; color: string; icon: typeof Info }> = {
-    info:     { bg: 'rgba(59,143,243,0.12)',  border: '#3B8FF3', color: '#93c5fd', icon: Info          },
-    warning:  { bg: 'rgba(245,158,11,0.12)',  border: '#f59e0b', color: '#fcd34d', icon: AlertTriangle  },
-    critical: { bg: 'rgba(239,68,68,0.12)',   border: '#ef4444', color: '#fca5a5', icon: AlertCircle   },
+    info:     { bg: 'var(--brand-soft)',       border: 'var(--brand-line)',    color: 'var(--brand-text)',    icon: Info          },
+    warning:  { bg: 'var(--color-warning-bg)', border: 'var(--color-warning)', color: 'var(--color-warning)', icon: AlertTriangle },
+    critical: { bg: 'var(--color-danger-bg)',  border: 'var(--color-danger)',  color: 'var(--color-danger)',  icon: AlertCircle   },
 };
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
@@ -64,8 +64,8 @@ export function AnnouncementBanner() {
             style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.75rem',
-                padding: '0.625rem 1.25rem',
+                gap: '12px',
+                padding: '8px 32px',
                 background: style.bg,
                 borderBottom: `1px solid ${style.border}`,
                 color: style.color,

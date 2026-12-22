@@ -56,7 +56,7 @@ function SearchField({ label }: { label: string }) {
                 className="input"
                 aria-label={label}
                 placeholder={`${label}…`}
-                style={{ padding: '6px 10px 6px 30px', fontSize: '0.8125rem' }}
+                style={{ padding: '6px 10px 6px 30px', fontSize: '0.875rem' }}
             />
         </label>
     );
@@ -100,7 +100,7 @@ export function OverviewView() {
             <PageHeader title="Overview" subtitle={app ? `${data.app.name} · iOS & Android` : 'demo-site.com'} badge={<OnlineBadge />} />
 
             <div className="stat-grid">
-                <StatCard label={app ? 'Users' : 'Visitors'} icon={Users} value={m.uniqueVisitors.toLocaleString()} change={c.uniqueVisitors} />
+                <StatCard label={app ? 'Users' : 'Visitors'} icon={Users} value={m.uniqueVisitors.toLocaleString()} change={c.uniqueVisitors} highlight />
                 <StatCard label={views} icon={Eye} value={m.pageviews.toLocaleString()} change={c.pageviews} />
                 <StatCard label="Sessions" icon={Activity} value={m.sessions.toLocaleString()} change={c.sessions} />
                 <StatCard label="Bounce rate" icon={MousePointer2} value={`${m.bounceRate.toFixed(1)}%`} change={c.bounceRate} lowerIsBetter />
@@ -136,7 +136,7 @@ export function OverviewView() {
                 </ChartCard>
                 <ChartCard title="Right now" subtitle={app ? 'Users in the last 5 minutes' : 'Visitors in the last 5 minutes'}>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
-                        <span className="stat-value" style={{ fontSize: '2rem' }}>{d.realtime.activeVisitors}</span>
+                        <span className="stat-value" style={{ fontSize: '1.875rem' }}>{d.realtime.activeVisitors}</span>
                         <span className="stat-hint">{d.realtime.pageviewsLast30Min} {views.toLowerCase()} in the last 30 minutes</span>
                     </div>
                     <BarList
@@ -299,7 +299,7 @@ export function BehaviorPagesView() {
                                     <td className="num">
                                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, verticalAlign: 'middle' }}>
                                             <span aria-hidden="true" style={{ width: 48, height: 6, borderRadius: 3, background: 'var(--color-bg-tertiary)', overflow: 'hidden' }}>
-                                                <span style={{ display: 'block', height: '100%', width: `${(p.pageviews / max) * 100}%`, background: 'var(--color-text-muted)', borderRadius: 3 }} />
+                                                <span style={{ display: 'block', height: '100%', width: `${(p.pageviews / max) * 100}%`, background: 'var(--chart-1)', borderRadius: 3 }} />
                                             </span>
                                             <span style={{ fontWeight: 500, minWidth: '3.5em' }}>{p.pageviews.toLocaleString()}</span>
                                         </span>
@@ -436,7 +436,7 @@ export function FunnelsView() {
                                             <tr key={step.name}>
                                                 <td style={{ paddingLeft: 20, width: '55%', minWidth: 180 }}>
                                                     <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 8, minHeight: 26, padding: '0 8px' }}>
-                                                        <span aria-hidden="true" style={{ position: 'absolute', inset: '0 auto 0 0', width: `${width}%`, background: 'var(--chart-bar)', borderLeft: '2px solid var(--chart-1)', borderRadius: 4 }} />
+                                                        <span aria-hidden="true" style={{ position: 'absolute', inset: '0 auto 0 0', width: `${width}%`, background: 'var(--chart-bar)', borderRadius: 4 }} />
                                                         <span style={{ position: 'relative', color: 'var(--color-text-secondary)', fontVariantNumeric: 'tabular-nums', fontSize: '0.75rem' }}>{i + 1}</span>
                                                         <span style={{ position: 'relative', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{step.name}</span>
                                                     </div>
@@ -458,13 +458,11 @@ export function FunnelsView() {
                 <ChartCard flush title="Your funnels" subtitle={`${d.funnels.length} funnels`}>
                     <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, borderTop: '1px solid var(--color-border)' }}>
                         {d.funnels.map((f, i) => (
-                            <li key={f.id} style={{
-                                display: 'flex', flexDirection: 'column', gap: 1, padding: '8px 16px',
+                            <li key={f.id} className={i === 0 ? 'is-selected' : undefined} style={{
+                                display: 'flex', flexDirection: 'column', gap: 1, padding: '8px 24px',
                                 borderBottom: '1px solid var(--color-border)',
-                                background: i === 0 ? 'var(--color-bg-hover)' : undefined,
-                                boxShadow: i === 0 ? 'inset 2px 0 0 var(--color-accent-primary)' : undefined,
                             }}>
-                                <span style={{ fontSize: '0.8125rem', fontWeight: 500 }}>{f.name}</span>
+                                <span style={{ fontSize: '0.875rem', fontWeight: 500 }}>{f.name}</span>
                                 <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>{f.stepsCount} steps · {f.description}</span>
                             </li>
                         ))}
@@ -477,10 +475,10 @@ export function FunnelsView() {
 
 // ── Heatmaps ──
 function heatColor(intensity: number): string {
-    if (intensity < 0.25) return 'rgba(0, 100, 255, 0.4)';
-    if (intensity < 0.5) return 'rgba(0, 255, 100, 0.5)';
-    if (intensity < 0.75) return 'rgba(255, 255, 0, 0.6)';
-    return 'rgba(255, 50, 0, 0.8)';
+    if (intensity < 0.25) return 'rgba(250, 205, 120, 0.45)';
+    if (intensity < 0.5) return 'rgba(246, 164, 72, 0.6)';
+    if (intensity < 0.75) return 'rgba(228, 98, 30, 0.72)';
+    return 'rgba(200, 50, 12, 0.9)';
 }
 
 const HEATMAP_TYPES = [
@@ -514,12 +512,10 @@ export function HeatmapsView() {
                     <ChartCard title="Pages" subtitle="By clicks" flush>
                         <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, borderTop: '1px solid var(--color-border)' }}>
                             {data.heatmapPages.map((p, i) => (
-                                <li key={p.path} style={{
+                                <li key={p.path} className={i === 0 ? 'is-selected' : undefined} style={{
                                     display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
-                                    padding: '8px 20px', minHeight: 36, fontSize: '0.8125rem',
+                                    padding: '8px 24px', minHeight: 36, fontSize: '0.875rem',
                                     borderBottom: '1px solid var(--color-border)',
-                                    background: i === 0 ? 'var(--color-bg-hover)' : undefined,
-                                    boxShadow: i === 0 ? 'inset 2px 0 0 var(--color-text-primary)' : undefined,
                                     fontWeight: i === 0 ? 500 : 400,
                                 }}>
                                     <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.path}</span>
@@ -536,7 +532,7 @@ export function HeatmapsView() {
                     <ChartCard
                         title={type === 'click' ? 'Click heatmap' : 'Scroll depth'}
                         subtitle={page.path}
-                        action={<span style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
+                        action={<span style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
                             {page.clicks.toLocaleString()} interactions
                         </span>}
                     >
@@ -590,7 +586,9 @@ export function HeatmapsView() {
                         )}
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginTop: 16, paddingTop: 12, borderTop: '1px solid var(--color-border)' }}>
                             <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>Low</span>
-                            <div style={{ width: 150, maxWidth: '50%', height: 8, borderRadius: 'var(--radius-full)', background: 'linear-gradient(to right, rgba(0,100,255,0.4), rgba(0,255,100,0.5), rgba(255,255,0,0.6), rgba(255,50,0,0.8))' }} />
+                            <div style={{ width: 150, maxWidth: '50%', height: 8, borderRadius: 'var(--radius-full)', display: 'flex', overflow: 'hidden' }}>
+                                {[0, 0.25, 0.5, 0.75].map(step => <span key={step} style={{ flex: 1, background: heatColor(step) }} />)}
+                            </div>
                             <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>High</span>
                         </div>
                     </ChartCard>
@@ -661,16 +659,14 @@ export function SessionsView() {
                             const Icon = DEVICE_ICONS[r.device];
                             const active = r.id === selected;
                             return (
-                                <li key={r.id} style={{
+                                <li key={r.id} className={active ? 'is-selected' : undefined} style={{
                                     borderBottom: '1px solid var(--color-border)',
-                                    background: active ? 'var(--color-bg-hover)' : undefined,
-                                    boxShadow: active ? 'inset 2px 0 0 var(--brand)' : undefined,
                                 }}>
                                     <button type="button" onClick={() => { setSelected(r.id); setPlaying(false); }} aria-current={active ? 'true' : undefined}
                                         style={{
-                                            width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '8px 16px',
+                                            width: '100%', display: 'flex', alignItems: 'center', gap: 12, padding: '8px 24px',
                                             background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left',
-                                            color: 'var(--color-text-primary)', fontSize: '0.8125rem',
+                                            color: 'var(--color-text-primary)', fontSize: '0.875rem',
                                         }}>
                                         <Icon size={14} aria-label={r.device} style={{ color: 'var(--color-text-secondary)', flexShrink: 0 }} />
                                         <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
@@ -768,7 +764,7 @@ export function InsightsView() {
                                             <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text-primary)' }}>{insight.title}</span>
                                             <span className={PRIORITY_BADGE[insight.priority]}>{PRIORITY_LABEL[insight.priority]}</span>
                                         </span>
-                                        <span style={{ display: 'block', marginTop: 2, fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>{insight.description}</span>
+                                        <span style={{ display: 'block', marginTop: 2, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>{insight.description}</span>
                                     </span>
                                     <ChevronRight size={16} aria-hidden="true" style={{
                                         color: 'var(--color-text-muted)', flexShrink: 0, marginTop: 2,
@@ -779,7 +775,7 @@ export function InsightsView() {
                                     <div style={{ padding: '0 20px 14px 48px' }}>
                                         <div style={{ padding: '8px 12px', background: 'var(--color-bg-tertiary)', borderRadius: 'var(--radius-md)' }}>
                                             <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Recommendation</span>
-                                            <p style={{ fontSize: '0.8125rem', margin: '2px 0 0' }}>{insight.recommendation}</p>
+                                            <p style={{ fontSize: '0.875rem', margin: '2px 0 0' }}>{insight.recommendation}</p>
                                         </div>
                                     </div>
                                 )}
@@ -881,10 +877,10 @@ export function ReportsView() {
                             <FileText size={16} aria-hidden="true" style={{ color: 'var(--color-text-secondary)', flexShrink: 0 }} />
                             <div style={{ flex: '1 1 220px', minWidth: 0 }}>
                                 <div style={{ fontSize: '0.875rem', fontWeight: 500 }}>{d.name}</div>
-                                <div style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)', marginTop: 2 }}>{d.description}</div>
+                                <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', marginTop: 2 }}>{d.description}</div>
                             </div>
                             <button type="button" className="btn btn-secondary" disabled title="Downloads are off in the demo"
-                                style={{ padding: '6px 12px', fontSize: '0.8125rem', flexShrink: 0 }}>
+                                style={{ padding: '6px 12px', fontSize: '0.875rem', flexShrink: 0 }}>
                                 <Download size={14} /> Download CSV
                             </button>
                         </li>
@@ -1057,7 +1053,7 @@ export function RageClicksView() {
                                 <tr key={r.element}>
                                     <td style={{ paddingLeft: 20, fontFamily: 'var(--font-mono)', fontSize: '0.75rem', whiteSpace: 'nowrap' }}>{r.element}</td>
                                     <td className="muted">{r.path}</td>
-                                    <td className="num" style={{ fontWeight: 600, color: 'var(--brand)' }}>{r.count}</td>
+                                    <td className="num" style={{ fontWeight: 600, color: 'var(--brand-text)' }}>{r.count}</td>
                                     <td className="num muted" style={{ paddingRight: 20 }}>{r.avg}</td>
                                 </tr>
                             ))}
@@ -1121,14 +1117,9 @@ export function SettingsView() {
                         <li key={r.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '12px 20px', borderTop: '1px solid var(--color-border)' }}>
                             <span style={{ minWidth: 0 }}>
                                 <span style={{ display: 'block', fontSize: '0.875rem', fontWeight: 500 }}>{r.name}</span>
-                                <span style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>{r.detail}</span>
+                                <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>{r.detail}</span>
                             </span>
-                            <span role="switch" aria-checked={r.on} aria-label={r.name} aria-readonly="true" style={{
-                                width: 36, height: 20, flexShrink: 0, borderRadius: 10, position: 'relative',
-                                background: r.on ? 'var(--color-success)' : 'var(--color-bg-tertiary)',
-                            }}>
-                                <span style={{ position: 'absolute', top: 2, right: r.on ? 2 : undefined, left: r.on ? undefined : 2, width: 16, height: 16, borderRadius: '50%', background: 'white' }} />
-                            </span>
+                            <span role="switch" className="switch" aria-checked={r.on} aria-label={r.name} aria-readonly="true" />
                         </li>
                     ))}
                 </ul>

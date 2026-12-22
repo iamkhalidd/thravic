@@ -15,14 +15,14 @@ export default function AppleIcon() {
                     width: '100%',
                     height: '100%',
                     display: 'flex',
-                    alignItems: 'flex-end',
+                    alignItems: 'center',
                     justifyContent: 'center',
-                    background: '#000000',
-                    paddingBottom: 30,
+                    background: '#014BAA',
                 }}
             >
-                <span style={{ color: '#f4f1ea', fontSize: 150, fontWeight: 900, lineHeight: 1, letterSpacing: -6 }}>t</span>
-                <span style={{ width: 30, height: 30, background: '#ff5a1f', borderRadius: 4, marginLeft: 6, marginBottom: 10 }} />
+                <svg width="112" height="112" viewBox="0 0 100 100" fill="#F8F3F0">
+                    <path d="M33 2.979V28H5.1A50 50 0 0 1 33 2.979ZM46 0.16A50 50 0 0 1 94.9 28H46ZM46 41H99.183A50 50 0 0 1 97.021 67H60A14 14 0 0 1 46 53ZM33 41V53A27 27 0 0 0 60 80H90A50 50 0 0 1 0.817 41Z" />
+                </svg>
             </div>
         ),
         size,

@@ -86,25 +86,18 @@ export function AccountMenu({ user, collapsed, active, onLogout }: AccountMenuPr
     const plan = planName ?? '';
 
     const meter = events && (
-        <div style={{ height: '4px', background: 'var(--color-bg-tertiary)', borderRadius: '2px', overflow: 'hidden' }}>
+        <div style={{ height: '4px', background: 'var(--color-border)', borderRadius: '9999px', overflow: 'hidden' }}>
             <div style={{ width: `${used}%`, height: '100%', background: TONE_COLORS[tone] }} />
         </div>
     );
 
-    const itemStyle: React.CSSProperties = {
-        display: 'flex', alignItems: 'center', gap: '10px', width: '100%',
-        padding: '7px 10px', borderRadius: '6px', fontSize: '0.8125rem',
-        color: 'var(--color-text-secondary)', textDecoration: 'none',
-        background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left',
-    };
-
     return (
-        <div style={{ borderTop: '1px solid var(--color-border)', padding: collapsed ? '8px 0' : '8px' }}>
+        <div style={{ padding: collapsed ? '8px' : '8px 12px 12px', flexShrink: 0 }}>
             {/* Running low: keep the allowance in sight without opening the menu */}
             {!collapsed && tone !== 'ok' && events && (
                 <Link
                     href="/dashboard/settings?tab=subscription"
-                    style={{ display: 'block', padding: '4px 8px 8px', textDecoration: 'none', fontSize: '0.75rem' }}
+                    style={{ display: 'block', padding: '4px 12px 8px', textDecoration: 'none', fontSize: '0.75rem' }}
                 >
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                         <span style={{ color: 'var(--color-text-secondary)' }}>
@@ -125,10 +118,10 @@ export function AccountMenu({ user, collapsed, active, onLogout }: AccountMenuPr
                 className="dash-nav-item"
                 style={{
                     display: 'flex', alignItems: 'center', gap: '8px', width: '100%',
-                    padding: collapsed ? '4px 0' : '6px 8px',
+                    padding: collapsed ? '4px 0' : '8px 12px',
                     justifyContent: collapsed ? 'center' : 'flex-start',
-                    background: open || active ? 'var(--color-bg-tertiary)' : 'transparent',
-                    border: 'none', borderRadius: '6px', cursor: 'pointer', textAlign: 'left',
+                    ...((open || active) && { background: 'var(--color-bg-hover)' }),
+                    border: 'none', borderRadius: '8px', cursor: 'pointer', textAlign: 'left',
                 }}
             >
                 <img
@@ -143,11 +136,11 @@ export function AccountMenu({ user, collapsed, active, onLogout }: AccountMenuPr
                     <>
                         <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{
-                                fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-text-primary)',
+                                fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)',
                                 overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                             }}>{user.name}</div>
                             <div style={{
-                                fontSize: '0.6875rem', color: 'var(--color-text-muted)',
+                                fontSize: '0.75rem', color: 'var(--color-text-muted)',
                                 overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                             }}>{plan ? `${plan} plan` : user.email}</div>
                         </div>
@@ -156,22 +149,20 @@ export function AccountMenu({ user, collapsed, active, onLogout }: AccountMenuPr
                 )}
             </button>
 
-            {/* Portal: the frosted sidebar (backdrop-filter) would otherwise trap and clip this fixed menu */}
+            {/* Portal: the sidebar slides with a transform on phones, which would trap and clip this fixed menu */}
             {open && createPortal(
                 <div
                     ref={menuRef}
                     role="menu"
-                    className="account-menu"
+                    className="pop"
                     style={{
                         position: 'fixed', left: pos.left, bottom: pos.bottom, zIndex: 1000,
-                        width: MENU_WIDTH, padding: '6px',
-                        background: 'var(--color-bg-secondary)', border: '1px solid var(--color-border)',
-                        borderRadius: '8px', boxShadow: '0 8px 24px rgba(0, 0, 0, 0.18)',
+                        width: MENU_WIDTH, padding: '4px',
                     }}
                 >
-                    <div style={{ padding: '6px 10px 8px' }}>
+                    <div style={{ padding: '8px 12px' }}>
                         <div style={{
-                            fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-text-primary)',
+                            fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-primary)',
                             overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                         }}>{user.name}</div>
                         <div style={{
@@ -185,34 +176,34 @@ export function AccountMenu({ user, collapsed, active, onLogout }: AccountMenuPr
                             href="/dashboard/settings?tab=subscription"
                             role="menuitem"
                             onClick={() => setOpen(false)}
-                            className="dash-nav-item"
-                            style={{ ...itemStyle, display: 'block', fontSize: '0.75rem' }}
+                            className="menu-item"
+                            style={{ display: 'block', fontSize: '0.75rem' }}
                         >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                                 <span style={{ color: 'var(--color-text-primary)', fontWeight: 500 }}>{plan ? `${plan} plan` : 'Plan'}</span>
                                 <span style={{ color: TONE_COLORS[tone] }}>{used}%</span>
                             </div>
                             {meter}
-                            <div style={{ marginTop: '6px', color: 'var(--color-text-muted)' }}>
+                            <div style={{ marginTop: '8px', color: 'var(--color-text-muted)' }}>
                                 {events.used.toLocaleString()} of {events.limit?.toLocaleString()} events
                                 {events.resetsAt && <> · resets {timeUntil(events.resetsAt)}</>}
                             </div>
                         </Link>
                     )}
 
-                    <div style={{ height: '1px', background: 'var(--color-border)', margin: '6px 0' }} />
+                    <div style={{ height: '1px', background: 'var(--color-border)', margin: '4px 0' }} />
 
-                    <Link href="/dashboard/settings" role="menuitem" onClick={() => setOpen(false)} className="dash-nav-item" style={itemStyle}>
-                        <Settings size={15} /> Account settings
+                    <Link href="/dashboard/settings" role="menuitem" onClick={() => setOpen(false)} className="menu-item">
+                        <Settings size={16} /> Account settings
                     </Link>
-                    <Link href="/dashboard/settings?tab=subscription" role="menuitem" onClick={() => setOpen(false)} className="dash-nav-item" style={itemStyle}>
-                        <CreditCard size={15} /> Plan and billing
+                    <Link href="/dashboard/settings?tab=subscription" role="menuitem" onClick={() => setOpen(false)} className="menu-item">
+                        <CreditCard size={16} /> Plan and billing
                     </Link>
 
-                    <div style={{ height: '1px', background: 'var(--color-border)', margin: '6px 0' }} />
+                    <div style={{ height: '1px', background: 'var(--color-border)', margin: '4px 0' }} />
 
-                    <button role="menuitem" onClick={() => { setOpen(false); onLogout(); }} className="dash-nav-item" style={itemStyle}>
-                        <LogOut size={15} /> Log out
+                    <button role="menuitem" onClick={() => { setOpen(false); onLogout(); }} className="menu-item">
+                        <LogOut size={16} /> Log out
                     </button>
                 </div>
             , document.body)}

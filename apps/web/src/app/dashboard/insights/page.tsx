@@ -230,7 +230,7 @@ export default function InsightsPage() {
             actions={
                 <>
                     {report && (
-                        <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)' }}>
+                        <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
                             Updated {new Date(report.generatedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })} · {report.refreshesLeft} refresh{report.refreshesLeft === 1 ? '' : 'es'} left today
                         </span>
                     )}
@@ -304,7 +304,7 @@ export default function InsightsPage() {
                         ? 'Pageviews per day, with the trend and a 7-day forecast learned from your weekly pattern'
                         : 'Pageviews per day, with the trend and a 7-day forecast'}
                     action={direction ? (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.8125rem', color: 'var(--color-text-secondary)', whiteSpace: 'nowrap' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.875rem', color: 'var(--color-text-secondary)', whiteSpace: 'nowrap' }}>
                             <TrendIcon size={16} aria-hidden="true" style={{
                                 color: direction === 'up' ? 'var(--color-success)' : direction === 'down' ? 'var(--color-error)' : 'var(--color-text-muted)',
                             }} />
@@ -396,7 +396,7 @@ export default function InsightsPage() {
                                                 <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text-primary)' }}>{insight.title}</span>
                                                 <span className={PRIORITY_BADGE[insight.priority]}>{PRIORITY_LABEL[insight.priority]}</span>
                                             </span>
-                                            <span style={{ display: 'block', marginTop: 2, fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>
+                                            <span style={{ display: 'block', marginTop: 2, fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
                                                 {insight.description}
                                             </span>
                                         </span>
@@ -414,14 +414,13 @@ export default function InsightsPage() {
                                                     padding: '8px 12px',
                                                     background: 'var(--color-bg-tertiary)',
                                                     borderRadius: 'var(--radius-md)',
-                                                    borderLeft: '3px solid var(--color-accent-primary)',
                                                 }}>
                                                     <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Recommendation</span>
-                                                    <p style={{ fontSize: '0.8125rem', margin: '2px 0 0' }}>{insight.recommendation}</p>
+                                                    <p style={{ fontSize: '0.875rem', margin: '2px 0 0' }}>{insight.recommendation}</p>
                                                 </div>
                                             )}
                                             {insight.evidence.map(item => (
-                                                <div key={item.subject} style={{ fontSize: '0.8125rem' }}>
+                                                <div key={item.subject} style={{ fontSize: '0.875rem' }}>
                                                     <div style={{ color: 'var(--color-text-muted)', marginBottom: 4 }}>
                                                         Based on: {item.subject}
                                                     </div>
@@ -440,7 +439,7 @@ export default function InsightsPage() {
                                             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 18px' }}>
                                                 <Link
                                                     href={insight.link}
-                                                    style={{ fontSize: '0.8125rem', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                                                    style={{ fontSize: '0.875rem', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                                                 >
                                                     See the data <ArrowRight size={14} aria-hidden="true" />
                                                 </Link>
@@ -450,7 +449,7 @@ export default function InsightsPage() {
                                                         detail: `Tell me more about this insight: "${insight.title}". What is behind it and what should I do?`,
                                                     }))}
                                                     style={{
-                                                        fontSize: '0.8125rem', display: 'inline-flex', alignItems: 'center', gap: 4,
+                                                        fontSize: '0.875rem', display: 'inline-flex', alignItems: 'center', gap: 4,
                                                         padding: 0, background: 'none', border: 'none', cursor: 'pointer',
                                                         color: 'var(--color-text-secondary)', font: 'inherit',
                                                     }}

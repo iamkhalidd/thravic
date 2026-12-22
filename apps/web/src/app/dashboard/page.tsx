@@ -165,32 +165,19 @@ export default function DashboardPage() {
 
                 {/* Getting Started Card */}
                 <div className="card" style={{ padding: 'var(--space-2xl)', textAlign: 'center', marginBottom: 'var(--space-xl)', background: 'var(--color-bg-card)', border: '1px solid var(--color-border)' }}>
-                    <div style={{
-                        width: '80px',
-                        height: '80px',
-                        borderRadius: '24px',
-                        background: 'rgba(255,255,255,0.03)',
-                        border: '1px solid var(--color-border)',
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        margin: '0 auto var(--space-lg)'
-                    }}>
-                        <Globe size={32} color="var(--color-text-primary)" />
-                    </div>
+                    <Globe size={32} aria-hidden="true" style={{ color: 'var(--brand-text)', margin: '0 auto 16px' }} />
                     <h2 style={{ marginBottom: 'var(--space-sm)' }}>Add your first website</h2>
                     <p style={{ marginBottom: 'var(--space-xl)', color: 'var(--color-text-secondary)', maxWidth: '500px', margin: '0 auto var(--space-xl)' }}>
                         Get started by adding your website. We&apos;ll generate a tracking script you can install in minutes.
                     </p>
-                    <Link href="/dashboard/domains/new" className="btn btn-primary" style={{ padding: 'var(--space-md) var(--space-xl)' }}>
+                    <Link href="/dashboard/domains/new" className="btn btn-primary">
                         <Plus size={16} />
                         Add website
                     </Link>
                 </div>
 
                 {/* Quick Features Overview */}
-                <h3 style={{ marginBottom: 'var(--space-lg)' }}>What you&apos;ll get</h3>
+                <h2 className="card-title" style={{ marginBottom: 'var(--space-md)' }}>What you&apos;ll get</h2>
                 <div className="grid grid-cols-3 gap-lg">
                     {[
                         { icon: BarChart3, title: 'Live analytics', desc: 'Visitors, page views and time on site as they happen' },
@@ -201,8 +188,8 @@ export default function DashboardPage() {
                         { icon: Globe, title: 'Traffic sources', desc: 'Where your visitors come from' }
                     ].map((feature, i) => (
                         <div key={i} className="card" style={{ background: 'var(--color-bg-card)', padding: 'var(--space-lg)', borderRadius: 'var(--radius-lg)' }}>
-                            <feature.icon size={16} style={{ color: 'var(--color-text-secondary)', marginBottom: 'var(--space-md)' }} />
-                            <h4 style={{ marginBottom: 'var(--space-xs)', fontSize: '0.9375rem', fontWeight: 500 }}>{feature.title}</h4>
+                            <feature.icon size={20} aria-hidden="true" style={{ color: 'var(--brand-text)', marginBottom: 'var(--space-md)' }} />
+                            <h4 style={{ marginBottom: 'var(--space-xs)', fontSize: '1rem', fontWeight: 600 }}>{feature.title}</h4>
                             <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', margin: 0 }}>{feature.desc}</p>
                         </div>
                     ))}
@@ -245,7 +232,7 @@ export default function DashboardPage() {
                 badge={
                     <span title="Visitors in the last 5 minutes" style={{
                         display: 'inline-flex', alignItems: 'center', gap: 8, marginLeft: 8,
-                        fontSize: '0.8125rem', fontWeight: 400, color: 'var(--color-text-secondary)',
+                        fontSize: '0.875rem', fontWeight: 400, color: 'var(--color-text-secondary)',
                         fontVariantNumeric: 'tabular-nums',
                     }}>
                         <span aria-hidden="true" className={`dash-live-dot${realtime?.activeVisitors ? ' is-live' : ''}`} style={{
@@ -293,10 +280,10 @@ export default function DashboardPage() {
             {/* Instruction Modal */}
             {showInstructions && selectedDomain && (
                 <div role="dialog" aria-modal="true" aria-label={app ? 'Install the SDK' : 'Install your tracking script'} style={{
-                    position: 'fixed', inset: 0, backgroundColor: 'rgba(0, 0, 0, 0.5)', backdropFilter: 'blur(4px)',
+                    position: 'fixed', inset: 0, backgroundColor: 'rgba(7, 20, 46, 0.6)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 'var(--space-md)',
                 }}>
-                    <div className="card glass-solid" style={{ width: '100%', maxWidth: '700px', maxHeight: '90vh', overflowY: 'auto', position: 'relative', padding: 'var(--space-xl)' }}>
+                    <div className="card" style={{ width: '100%', maxWidth: '700px', maxHeight: '90vh', overflowY: 'auto', position: 'relative', padding: 'var(--space-xl)' }}>
                         <button onClick={() => setShowInstructions(false)} aria-label="Close" style={{
                             position: 'absolute', top: 'var(--space-md)', right: 'var(--space-md)',
                             background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--color-text-muted)',
@@ -377,7 +364,7 @@ export default function DashboardPage() {
                         subtitle="Visits by app version"
                         info="Which version of your app people were running."
                         summary={leaderSummary(versionData, 'had', 'visits')}
-                        action={<Link href="/dashboard/behavior/versions" className="btn btn-ghost" style={{ padding: '4px 8px', fontSize: '0.8125rem' }}>Details</Link>}
+                        action={<Link href="/dashboard/behavior/versions" className="btn btn-ghost" style={{ padding: '4px 8px', fontSize: '0.875rem' }}>Details</Link>}
                     >
                         <BarList items={versionData} emptyText="No sessions in this period" />
                     </ChartCard>
@@ -387,7 +374,7 @@ export default function DashboardPage() {
                         subtitle="Visits by channel"
                         info="Organic search is unpaid results, like Google. Direct means someone typed your address or used a bookmark. Referral is a link on another site."
                         summary={leaderSummary(sourceData, 'brought', 'visits')}
-                        action={<Link href="/dashboard/traffic/sources" className="btn btn-ghost" style={{ padding: '4px 8px', fontSize: '0.8125rem' }}>Details</Link>}
+                        action={<Link href="/dashboard/traffic/sources" className="btn btn-ghost" style={{ padding: '4px 8px', fontSize: '0.875rem' }}>Details</Link>}
                     >
                         <BarList items={sourceData} emptyText="No sessions in this period"
                             footer="Open Details to see each website that sent visitors" />
@@ -401,13 +388,13 @@ export default function DashboardPage() {
                     subtitle={app ? 'Screen views' : 'Page views'}
                     info={app ? 'The screens opened most often.' : 'The pages opened most often, counting repeat views.'}
                     summary={leaderSummary(topPages.map(p => ({ label: p.path, value: p.views })), 'got', app ? 'screen views' : 'page views')}
-                    action={<Link href="/dashboard/behavior/pages" className="btn btn-ghost" style={{ padding: '4px 8px', fontSize: '0.8125rem' }}>{app ? 'All screens' : 'All pages'}</Link>}
+                    action={<Link href="/dashboard/behavior/pages" className="btn btn-ghost" style={{ padding: '4px 8px', fontSize: '0.875rem' }}>{app ? 'All screens' : 'All pages'}</Link>}
                 >
                     <BarList items={topPages.map(p => ({ label: p.path, value: p.views }))} emptyText={app ? 'No screen views in this period' : 'No pageviews in this period'} />
                 </ChartCard>
                 <ChartCard title="Right now" subtitle="Visitors in the last 5 minutes" info="People active on your site in the last 5 minutes, updated every 30 seconds.">
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 16 }}>
-                        <span className="stat-value" style={{ fontSize: '2rem' }}>{realtime?.activeVisitors || 0}</span>
+                        <span className="stat-value" style={{ fontSize: '1.875rem' }}>{realtime?.activeVisitors || 0}</span>
                         <span className="stat-hint">
                             {realtime?.pageviewsLast30Min ?? 0} {app ? 'screen views' : 'pageviews'} in the last 30 minutes
                         </span>

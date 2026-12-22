@@ -64,7 +64,7 @@ export class ErrorBoundary extends Component<Props, State> {
                             width: '64px',
                             height: '64px',
                             borderRadius: 'var(--radius-full)',
-                            background: 'rgba(239, 68, 68, 0.1)',
+                            background: 'var(--color-danger-bg)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -76,13 +76,12 @@ export class ErrorBoundary extends Component<Props, State> {
                         Something went wrong
                     </h4>
                     <p style={{
-                        color: 'var(--color-text-muted)',
+                        color: 'var(--color-text-secondary)',
                         fontSize: '0.875rem',
                         maxWidth: '400px',
+                        margin: 0,
                     }}>
-                       <div style={{ marginTop: 'var(--space-md)', padding: 'var(--space-md)', background: 'var(--color-bg-secondary)', borderRadius: 'var(--radius-md)', color: 'var(--color-primary-light)' }}>
-                        We encountered an unexpected error displaying this page. Please try refreshing.
-                    </div>
+                        This page could not be shown. Try again, or refresh the page.
                     </p>
                     <button
                         className="btn btn-primary"
@@ -90,7 +89,7 @@ export class ErrorBoundary extends Component<Props, State> {
                         style={{ gap: 'var(--space-sm)' }}
                     >
                         <RefreshCw size={14} />
-                        Try Again
+                        Try again
                     </button>
                 </div>
             );

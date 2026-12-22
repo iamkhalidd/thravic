@@ -32,23 +32,23 @@ export function useToast() {
 
 const toastStyles: Record<ToastType, { bg: string; border: string; icon: typeof CheckCircle2 }> = {
     success: {
-        bg: 'rgba(16, 185, 129, 0.1)',
+        bg: 'var(--color-success-bg)',
         border: 'var(--color-success)',
         icon: CheckCircle2,
     },
     error: {
-        bg: 'rgba(239, 68, 68, 0.1)',
+        bg: 'var(--color-danger-bg)',
         border: 'var(--color-error)',
         icon: AlertCircle,
     },
     warning: {
-        bg: 'rgba(245, 158, 11, 0.1)',
+        bg: 'var(--color-warning-bg)',
         border: 'var(--color-warning)',
         icon: AlertTriangle,
     },
     info: {
-        bg: 'rgba(59, 130, 246, 0.1)',
-        border: 'var(--color-info)',
+        bg: 'var(--brand-soft)',
+        border: 'var(--brand-text)',
         icon: Info,
     },
 };
@@ -105,8 +105,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                                 gap: 'var(--space-sm)',
                                 padding: 'var(--space-md)',
                                 background: 'var(--color-bg-card)',
-                                border: `1px solid ${style.border}`,
-                                borderLeft: `4px solid ${style.border}`,
+                                border: '1px solid var(--color-border)',
                                 borderRadius: 'var(--radius-lg)',
                                 boxShadow: 'var(--shadow-lg)',
                                 fontSize: '0.875rem',
@@ -118,6 +117,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                             <span style={{ flex: 1 }}>{t.message}</span>
                             <button
                                 onClick={() => removeToast(t.id)}
+                                aria-label="Dismiss"
                                 style={{
                                     background: 'none',
                                     border: 'none',
@@ -127,7 +127,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                                     flexShrink: 0,
                                 }}
                             >
-                                <X size={14} />
+                                <X size={14} aria-hidden="true" />
                             </button>
                         </div>
                     );

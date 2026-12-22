@@ -169,7 +169,7 @@ export default function TeamPage() {
 
                 {message && (
                     <p role={message.type === 'error' ? 'alert' : 'status'} style={{
-                        marginTop: 10, fontSize: '0.8125rem',
+                        marginTop: 10, fontSize: '0.875rem',
                         color: message.type === 'success' ? 'var(--color-success)' : 'var(--color-error)',
                     }}>
                         {message.text}
@@ -255,6 +255,6 @@ export default function TeamPage() {
 }
 
 const labelStyle: React.CSSProperties = {
-    display: 'block', fontSize: '0.8125rem', fontWeight: 500,
+    display: 'block', fontSize: '0.875rem', fontWeight: 500,
     color: 'var(--color-text-secondary)', marginBottom: '4px',
 };

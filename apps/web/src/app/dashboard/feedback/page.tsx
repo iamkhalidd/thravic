@@ -103,20 +103,11 @@ export default function FeedbackPage() {
                                 id="feedback-switch"
                                 type="button"
                                 role="switch"
+                                className="switch"
                                 aria-checked={on}
                                 disabled={saving}
                                 onClick={() => save({ feedbackWidget: !on }, on ? 'Widget switched off' : 'Widget switched on. Visitors see it within about a minute.')}
-                                style={{
-                                    width: 40, height: 22, flexShrink: 0, borderRadius: 11, border: '1px solid var(--color-border)',
-                                    background: on ? 'var(--color-text-primary)' : 'var(--color-bg-tertiary)',
-                                    position: 'relative', cursor: 'pointer', transition: 'background 150ms ease',
-                                }}
-                            >
-                                <span style={{
-                                    position: 'absolute', top: 2, left: on ? 20 : 2, width: 16, height: 16, borderRadius: '50%',
-                                    background: on ? 'var(--color-bg-primary)' : 'var(--color-text-muted)', transition: 'left 150ms ease',
-                                }} />
-                            </button>
+                            />
                         </div>
 
                         <form
@@ -124,7 +115,7 @@ export default function FeedbackPage() {
                             style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end' }}
                         >
                             <div style={{ flex: '1 1 300px', minWidth: 0 }}>
-                                <label htmlFor="feedback-question" style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 500, color: 'var(--color-text-secondary)', marginBottom: 4 }}>
+                                <label htmlFor="feedback-question" style={{ display: 'block', fontSize: '0.875rem', fontWeight: 500, color: 'var(--color-text-secondary)', marginBottom: 4 }}>
                                     Question
                                 </label>
                                 <input
@@ -141,7 +132,7 @@ export default function FeedbackPage() {
                         </form>
 
                         {notice && (
-                            <p role={notice.type === 'error' ? 'alert' : 'status'} style={{ margin: 0, fontSize: '0.8125rem', color: notice.type === 'success' ? 'var(--color-success)' : 'var(--color-error)' }}>
+                            <p role={notice.type === 'error' ? 'alert' : 'status'} style={{ margin: 0, fontSize: '0.875rem', color: notice.type === 'success' ? 'var(--color-success)' : 'var(--color-error)' }}>
                                 {notice.text}
                             </p>
                         )}
@@ -218,7 +209,7 @@ export default function FeedbackPage() {
                                         {item.answer === 'yes'
                                             ? <ThumbsUp size={14} aria-label="Yes" style={{ color: 'var(--color-success)', marginTop: 3, flexShrink: 0 }} />
                                             : <ThumbsDown size={14} aria-label="No" style={{ color: 'var(--color-error)', marginTop: 3, flexShrink: 0 }} />}
-                                        <div style={{ flex: 1, minWidth: 0, fontSize: '0.8125rem' }}>
+                                        <div style={{ flex: 1, minWidth: 0, fontSize: '0.875rem' }}>
                                             <div style={{ fontWeight: item.comment ? 500 : 400, color: item.comment ? 'var(--color-text-primary)' : 'var(--color-text-secondary)', wordBreak: 'break-word' }}>
                                                 {item.comment || (item.answer === 'yes' ? 'Yes, no comment' : 'No, no comment')}
                                             </div>

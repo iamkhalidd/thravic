@@ -54,7 +54,7 @@ export default function ScreenReplay({ events }: { events: ReplayEvent[] }) {
                     root,
                     skipInactive: true,
                     showWarning: false,
-                    mouseTail: { strokeStyle: 'rgba(99, 102, 241, 0.6)', lineWidth: 2 },
+                    mouseTail: { strokeStyle: 'rgba(1, 75, 170, 0.6)', lineWidth: 2 },
                 });
                 replayer.on('resize', (dimension: any) => {
                     if (dimension?.width && dimension?.height) {

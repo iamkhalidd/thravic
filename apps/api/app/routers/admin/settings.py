@@ -103,6 +103,7 @@ async def _alert_switch(key: str, on: bool, admin: AdminUser, ip: str | None) ->
                 ("Changed by", admin.email or admin.user_id),
                 ("From IP", ip or "unknown"),
             ],
+            icon_name="toggle-right",
         )
     except Exception as exc:  # noqa: BLE001 - the switch already changed
         log.error(f"Switch alert for {key} failed: {exc}")

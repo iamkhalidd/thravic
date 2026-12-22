@@ -51,37 +51,25 @@ export function UpgradeGate({ feature, requiredPlan, message, blurChildren, chil
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    gap: '0.75rem',
-                    padding: '2rem',
+                    gap: '12px',
+                    padding: '32px',
                     textAlign: 'center',
-                    background: blurChildren
-                        ? 'rgba(0,0,0,0.55)'
-                        : 'var(--surface, #1a1a2e)',
-                    borderRadius: '0.75rem',
-                    border: '1px solid var(--border, #2a2a3e)',
+                    background: 'var(--color-bg-card)',
+                    borderRadius: 'var(--radius-lg)',
+                    border: '1px solid var(--color-border)',
                 }}
             >
-                <Lock size={32} style={{ color: 'var(--color-text-secondary)' }} />
-                <p style={{ margin: 0, fontWeight: 600, color: 'var(--text-primary, #fff)', fontSize: '1rem' }}>
+                <Lock size={24} aria-hidden="true" style={{ color: 'var(--brand-text)' }} />
+                <p style={{ margin: 0, fontWeight: 600, color: 'var(--color-text-primary)', fontSize: '1rem' }}>
                     {message ?? `This feature requires the ${planLabel} plan`}
                 </p>
-                <p style={{ margin: 0, color: 'var(--text-muted, #aaa)', fontSize: '0.85rem' }}>
+                <p style={{ margin: 0, color: 'var(--color-text-secondary)', fontSize: '0.875rem' }}>
                     Upgrade to unlock <strong>{feature}</strong> and more.
                 </p>
                 <Link
                     href="/dashboard/settings?tab=subscription"
                     className="btn btn-primary"
-                    style={{
-                        marginTop: '0.5rem',
-                        padding: '0.5rem 1.25rem',
-                        borderRadius: '0.5rem',
-                        background: '#6d5cff', // Fallback direct color matching the accent
-                        color: '#fff',
-                        fontWeight: 600,
-                        textDecoration: 'none',
-                        fontSize: '0.875rem',
-                        display: 'inline-block',
-                    }}
+                    style={{ marginTop: '4px' }}
                 >
                     Upgrade to {planLabel}
                 </Link>

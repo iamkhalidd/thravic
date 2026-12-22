@@ -36,8 +36,6 @@ export function DataTable<T extends Record<string, any>>({
         textAlign: 'left',
         fontWeight: 600,
         fontSize: '0.75rem',
-        textTransform: 'uppercase',
-        letterSpacing: '0.05em',
         color: 'var(--color-text-muted)',
         borderBottom: '1px solid var(--color-border)',
     };

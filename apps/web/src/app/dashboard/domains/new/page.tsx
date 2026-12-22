@@ -145,7 +145,7 @@ export default function NewDomainPage() {
                                 {isPast ? <Check size={12} aria-label="Done" /> : i + 1}
                             </span>
                             <span style={{
-                                fontSize: '0.8125rem',
+                                fontSize: '0.875rem',
                                 fontWeight: isActive ? 500 : 400,
                                 whiteSpace: 'nowrap',
                                 color: isActive || isPast ? 'var(--color-text-primary)' : 'var(--color-text-secondary)',
@@ -193,7 +193,7 @@ export default function NewDomainPage() {
                                     <Icon size={18} style={{ flexShrink: 0, marginTop: 1 }} aria-hidden="true" />
                                     <span>
                                         <span style={{ display: 'block', fontWeight: 500, fontSize: '0.875rem' }}>{option.label}</span>
-                                        <span style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--color-text-secondary)', marginTop: 2 }}>{option.description}</span>
+                                        <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--color-text-secondary)', marginTop: 2 }}>{option.description}</span>
                                     </span>
                                 </button>
                             );
@@ -309,7 +309,7 @@ export default function NewDomainPage() {
                             border: '1px solid var(--color-error)',
                             borderRadius: 'var(--radius-md)',
                             color: 'var(--color-error)',
-                            fontSize: '0.8125rem',
+                            fontSize: '0.875rem',
                             marginBottom: 12,
                         }}>
                             <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 1 }} aria-hidden="true" />
@@ -341,7 +341,7 @@ export default function NewDomainPage() {
                                 Open site
                             </a>
                         )}
-                        <span style={{ marginLeft: 'auto', fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>
+                        <span style={{ marginLeft: 'auto', fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
                             {app ? 'Not ready to run the app yet?' : 'Site behind auth or not deployed yet?'}{' '}
                             <button
                                 onClick={openDashboard}
@@ -390,7 +390,7 @@ const STEPS = (app: boolean): Array<{ key: Step; label: string }> => [
 const labelStyle: React.CSSProperties = {
     display: 'block',
     marginBottom: 6,
-    fontSize: '0.8125rem',
+    fontSize: '0.875rem',
     fontWeight: 500,
     color: 'var(--color-text-secondary)',
 };

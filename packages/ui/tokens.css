@@ -8,47 +8,61 @@
    globals.css. */
 
 :root {
-  --color-bg-primary: #000000;
-  --color-bg-secondary: #08090a;
-  --color-bg-tertiary: #0c0d10;
-  --color-bg-card: #08090a;
-  --color-bg-hover: rgba(255, 255, 255, 0.05);
+  --color-bg-primary: #07142e;
+  --color-bg-secondary: #0a1b3d;
+  --color-bg-tertiary: #1a2e57;
+  --color-bg-card: #0d1f42;
+  --color-bg-hover: rgba(248, 243, 240, 0.06);
 
-  --color-sidebar-bg: #161618;
-  --color-sidebar-border: rgba(255, 255, 255, 0.04);
+  /* Sidebar: solid royal blue on the light theme, deep ink on the dark theme */
+  --color-sidebar-bg: #0a1b3d;
+  --color-sidebar-border: #24375f;
+  --color-sidebar-text: #f8f3f0;
+  --color-sidebar-muted: #a9b6cf;
+  --color-sidebar-hover: rgba(248, 243, 240, 0.08);
+  --color-sidebar-active-bg: #014baa;
+  --color-sidebar-active-text: #f8f3f0;
 
-  --color-text-primary: #f4f5f6;
-  --color-text-secondary: #8a8f98;
-  --color-text-muted: #737883;
-  --color-text-tertiary: #575c66;
+  --color-text-primary: #f8f3f0;
+  --color-text-secondary: #a9b6cf;
+  --color-text-muted: #93a2bf;
+  --color-text-tertiary: #74849f;
 
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(255, 255, 255, 0.15);
+  --color-border: #24375f;
+  --color-border-hover: #3a5285;
 
-  /* Brand orange (the logo's dot): selection, focus and live signals */
-  --brand: #ff5a1f;
-  --brand-soft: rgba(255, 90, 31, 0.14);
+  /* Royal blue. --brand is a fill (buttons, selected tiles) and always carries
+     --on-brand text. For blue words, icons and thin lines use --brand-text,
+     which is lighter on the dark theme so it stays readable. */
+  --brand: #014baa;
+  --brand-hover: #0d57b8;
+  --brand-text: #8db4f0;
+  --brand-soft: #16305f;
+  --brand-line: #2c4b85;
+  --on-brand: #f8f3f0;
+  --on-brand-muted: #c9daf3;
+  --focus: #6c99da;
 
   /* Status colours (text-safe: >= 4.5:1 on the card surface). Always pair
      with a label or icon; never colour alone. */
-  --color-success: #22c55e;
-  --color-success-bg: rgba(34, 197, 94, 0.12);
-  --color-warning: #f59e0b;
-  --color-warning-bg: rgba(245, 158, 11, 0.12);
-  --color-danger: #f87171;
-  --color-danger-bg: rgba(239, 68, 68, 0.12);
+  --color-success: #6ccb9a;
+  --color-success-bg: rgba(108, 203, 154, 0.14);
+  --color-warning: #f0b860;
+  --color-warning-bg: rgba(240, 184, 96, 0.14);
+  --color-danger: #f59a92;
+  --color-danger-bg: rgba(245, 154, 146, 0.14);
 
-  /* Charts: validated categorical slots (dark steps), hairline chrome */
-  --chart-1: #3987e5;
-  --chart-2: #ff5a1f;
+  /* Charts: blue first, clay second, sea third */
+  --chart-1: #4f86de;
+  --chart-2: #d06a33;
   --chart-3: #199e70;
-  --chart-grid: rgba(255, 255, 255, 0.06);
-  --chart-axis: #737883;
-  --chart-bar: rgba(57, 135, 229, 0.22);
+  --chart-grid: rgba(169, 182, 207, 0.14);
+  --chart-axis: #93a2bf;
+  --chart-bar: #1e3c74;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.8);
+  --shadow-sm: 0 1px 2px rgba(3, 9, 22, 0.4);
+  --shadow-md: 0 8px 24px -12px rgba(3, 9, 22, 0.7);
+  --shadow-lg: 0 32px 64px -40px rgba(3, 9, 22, 0.9);
 
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -58,56 +72,67 @@
   --space-2xl: 3rem;
   --space-3xl: 5rem;
 
+  /* Corners: controls md, cards lg, windows xl, panels 2xl */
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
   --radius-full: 9999px;
 
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 
-  --transition-fast: 120ms ease;
-  --transition-normal: 200ms ease;
-  --transition-slow: 350ms ease;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 200ms var(--ease);
+  --transition-normal: 300ms var(--ease);
+  --transition-slow: 500ms var(--ease);
 }
 
 [data-theme="light"] {
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f9fafb;
-  --color-bg-tertiary: #f3f4f6;
-  --color-bg-card: #ffffff;
-  --color-bg-hover: rgba(0, 0, 0, 0.05);
+  --color-bg-primary: #f8f3f0;
+  --color-bg-secondary: #fffdfb;
+  --color-bg-tertiary: #efe7e1;
+  --color-bg-card: #fffdfb;
+  --color-bg-hover: rgba(10, 27, 61, 0.05);
 
-  --color-sidebar-bg: #f9fafb;
-  --color-sidebar-border: rgba(0, 0, 0, 0.08);
+  --color-sidebar-bg: #014baa;
+  --color-sidebar-border: #014baa;
+  --color-sidebar-text: #f8f3f0;
+  --color-sidebar-muted: #c9daf3;
+  --color-sidebar-hover: rgba(248, 243, 240, 0.12);
+  --color-sidebar-active-bg: #f8f3f0;
+  --color-sidebar-active-text: #014baa;
 
-  --color-text-primary: #111827;
-  --color-text-secondary: #4b5563;
-  --color-text-muted: #6b7280;
-  --color-text-tertiary: #9ca3af;
+  --color-text-primary: #0a1b3d;
+  --color-text-secondary: #4c5873;
+  --color-text-muted: #5a657e;
+  --color-text-tertiary: #8f8a92;
 
-  --color-border: rgba(0, 0, 0, 0.1);
-  --color-border-hover: rgba(0, 0, 0, 0.2);
+  --color-border: #ddd2ca;
+  --color-border-hover: #c4b5aa;
 
-  --brand: #f04d12;
-  --brand-soft: rgba(240, 77, 18, 0.12);
+  --brand: #014baa;
+  --brand-hover: #013a85;
+  --brand-text: #014baa;
+  --brand-soft: #dce7f6;
+  --brand-line: #b4cbec;
 
-  --color-success: #15803d;
-  --color-success-bg: rgba(21, 128, 61, 0.1);
-  --color-warning: #b45309;
-  --color-warning-bg: rgba(180, 83, 9, 0.1);
-  --color-danger: #dc2626;
-  --color-danger-bg: rgba(220, 38, 38, 0.1);
+  --color-success: #1b7446;
+  --color-success-bg: #dceee3;
+  --color-warning: #8f5200;
+  --color-warning-bg: #f6e6cc;
+  --color-danger: #b93025;
+  --color-danger-bg: #f9deda;
 
-  --chart-1: #2a78d6;
-  --chart-2: #f04d12;
-  --chart-3: #1baf7a;
-  --chart-grid: rgba(0, 0, 0, 0.06);
-  --chart-axis: #6b7280;
-  --chart-bar: rgba(42, 120, 214, 0.16);
+  --chart-1: #014baa;
+  --chart-2: #c4622d;
+  --chart-3: #12876b;
+  --chart-grid: #e7ddd6;
+  --chart-axis: #5a657e;
+  --chart-bar: #dce7f6;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 2px rgba(10, 27, 61, 0.06);
+  --shadow-md: 0 8px 24px -12px rgba(10, 27, 61, 0.24);
+  --shadow-lg: 0 32px 64px -40px rgba(10, 27, 61, 0.4);
 }

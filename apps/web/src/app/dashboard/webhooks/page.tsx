@@ -162,13 +162,13 @@ export default function WebhooksPage() {
                                 aria-checked={kind === option.kind}
                                 className={kind === option.kind ? 'btn btn-primary' : 'btn btn-secondary'}
                                 onClick={() => chooseKind(option.kind)}
-                                style={{ padding: '6px 14px', fontSize: '0.8125rem' }}
+                                style={{ padding: '6px 14px', fontSize: '0.875rem' }}
                             >
                                 {option.label}
                             </button>
                         ))}
                     </div>
-                    <p style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)', margin: '0 0 12px', lineHeight: 1.5 }}>{kindInfo.help}</p>
+                    <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', margin: '0 0 12px', lineHeight: 1.5 }}>{kindInfo.help}</p>
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
                         <div style={{ flex: '2 1 280px', minWidth: 0 }}>
                             <label style={labelStyle} htmlFor="webhook-url">{kind === 'custom' ? 'Endpoint URL' : `${kindInfo.label} webhook URL`}</label>
@@ -200,7 +200,7 @@ export default function WebhooksPage() {
                         <legend style={labelStyle}>Events</legend>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 20px' }}>
                             {eventChoices.map(event => (
-                                <label key={event} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.8125rem', cursor: 'pointer' }}>
+                                <label key={event} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.875rem', cursor: 'pointer' }}>
                                     <input
                                         type="checkbox"
                                         checked={events.includes(event)}
@@ -224,7 +224,7 @@ export default function WebhooksPage() {
 
                 {message && (
                     <p role={message.type === 'error' ? 'alert' : 'status'} style={{
-                        marginTop: 10, fontSize: '0.8125rem',
+                        marginTop: 10, fontSize: '0.875rem',
                         color: message.type === 'success' ? 'var(--color-success)' : 'var(--color-error)',
                     }}>
                         {message.text}
@@ -315,6 +315,6 @@ export default function WebhooksPage() {
 }
 
 const labelStyle: React.CSSProperties = {
-    display: 'block', fontSize: '0.8125rem', fontWeight: 500,
+    display: 'block', fontSize: '0.875rem', fontWeight: 500,
     color: 'var(--color-text-secondary)', marginBottom: '4px',
 };

@@ -91,7 +91,7 @@ export default function PagesPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
                     background: 'transparent', border: 'none', outline: 'none', minWidth: 0,
-                    width: 180, fontSize: '0.8125rem', color: 'var(--color-text-primary)',
+                    width: 180, fontSize: '0.875rem', color: 'var(--color-text-primary)',
                 }}
             />
         </label>
@@ -171,7 +171,7 @@ export default function PagesPage() {
                                                 <td className="num">
                                                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, verticalAlign: 'middle' }}>
                                                         <span aria-hidden="true" style={{ width: 48, height: 6, borderRadius: 3, background: 'var(--color-bg-tertiary)', overflow: 'hidden' }}>
-                                                            <span style={{ display: 'block', height: '100%', width: `${(views / maxViews) * 100}%`, background: 'var(--color-text-muted)', borderRadius: 3 }} />
+                                                            <span style={{ display: 'block', height: '100%', width: `${(views / maxViews) * 100}%`, background: 'var(--chart-1)', borderRadius: 3 }} />
                                                         </span>
                                                         <span style={{ fontWeight: 500, minWidth: '3.5em' }}>{views.toLocaleString()}</span>
                                                     </span>

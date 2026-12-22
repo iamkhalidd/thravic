@@ -115,10 +115,10 @@ export default function AlertsPage() {
                                         <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--color-text-primary)' }}>{alert.title}</div>
                                         <div className="muted" style={{ fontSize: '0.75rem', whiteSpace: 'nowrap' }}>{when(alert.createdAt)}</div>
                                     </div>
-                                    <p style={{ margin: '4px 0 8px', fontSize: '0.8125rem', lineHeight: 1.55, color: 'var(--color-text-secondary)', overflowWrap: 'anywhere' }}>
+                                    <p style={{ margin: '4px 0 8px', fontSize: '0.875rem', lineHeight: 1.55, color: 'var(--color-text-secondary)', overflowWrap: 'anywhere' }}>
                                         {alert.message}
                                     </p>
-                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, fontSize: '0.8125rem' }}>
+                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, fontSize: '0.875rem' }}>
                                         {alert.link && <Link href={alert.link}>Open</Link>}
                                         {canExplain && explainAlert(alert) && <Link href={explainAlert(alert)!}>Explain this</Link>}
                                         {alert.recordings.map((id, n) => (

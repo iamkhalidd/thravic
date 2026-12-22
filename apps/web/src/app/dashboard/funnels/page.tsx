@@ -259,18 +259,17 @@ export default function FunnelsPage() {
                     </div>
 
                     <ChartCard flush title="Your funnels" subtitle={`${funnelList.length} ${funnelList.length === 1 ? 'funnel' : 'funnels'}`}>
-                        <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, borderTop: '1px solid var(--color-border)' }}>
+                        <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, borderTop: '1px solid var(--color-border)' }}>
                             {funnelList.map(funnel => {
                                 const active = selectedFunnel === funnel.id;
                                 return (
                                     <li
                                         key={funnel.id}
+                                        className={active ? 'is-selected' : undefined}
                                         style={{
                                             display: 'flex',
                                             alignItems: 'center',
                                             borderBottom: '1px solid var(--color-border)',
-                                            background: active ? 'var(--color-bg-hover)' : undefined,
-                                            boxShadow: active ? 'inset 2px 0 0 var(--color-accent-primary)' : undefined,
                                         }}
                                     >
                                         <button
@@ -279,11 +278,11 @@ export default function FunnelsPage() {
                                             aria-current={active ? 'true' : undefined}
                                             style={{
                                                 flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1,
-                                                padding: '8px 4px 8px 16px', background: 'transparent', border: 'none',
+                                                padding: '8px 4px 8px 24px', background: 'transparent', border: 'none',
                                                 cursor: 'pointer', textAlign: 'left', color: 'var(--color-text-primary)',
                                             }}
                                         >
-                                            <span style={{ fontSize: '0.8125rem', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                            <span style={{ fontSize: '0.875rem', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                                 {funnel.name}
                                             </span>
                                             <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -297,7 +296,7 @@ export default function FunnelsPage() {
                                             className="btn btn-ghost"
                                             aria-label={`Delete funnel ${funnel.name}`}
                                             title="Delete funnel"
-                                            style={{ padding: 6, marginRight: 10, color: 'var(--color-text-secondary)' }}
+                                            style={{ padding: 8, marginRight: 16, color: 'var(--color-text-secondary)' }}
                                         >
                                             <Trash2 size={14} />
                                         </button>

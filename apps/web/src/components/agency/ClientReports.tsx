@@ -6,10 +6,10 @@ import { agency, type AgencyBrand, type ClientReportSettings } from '@/lib/api';
 import { ChartCard } from '@/components/ChartCard';
 
 const labelStyle: CSSProperties = {
-    display: 'block', fontSize: '0.8125rem', fontWeight: 500, marginBottom: 6, color: 'var(--color-text-primary)',
+    display: 'block', fontSize: '0.875rem', fontWeight: 500, marginBottom: 6, color: 'var(--color-text-primary)',
 };
 const helpStyle: CSSProperties = {
-    fontSize: '0.8125rem', color: 'var(--color-text-secondary)', margin: '0 0 12px', lineHeight: 1.5,
+    fontSize: '0.875rem', color: 'var(--color-text-secondary)', margin: '0 0 12px', lineHeight: 1.5,
 };
 const MAX_LOGO_BYTES = 512 * 1024;
 
@@ -167,7 +167,7 @@ export function ClientReports({ domainId }: { domainId: string }) {
                 </button>
 
                 {message && (
-                    <p role={message.type === 'error' ? 'alert' : 'status'} style={{ fontSize: '0.8125rem', margin: '12px 0 0', color: message.type === 'error' ? 'var(--color-error)' : 'var(--color-success)' }}>
+                    <p role={message.type === 'error' ? 'alert' : 'status'} style={{ fontSize: '0.875rem', margin: '12px 0 0', color: message.type === 'error' ? 'var(--color-error)' : 'var(--color-success)' }}>
                         {message.text}
                     </p>
                 )}
@@ -197,7 +197,7 @@ export function ClientReports({ domainId }: { domainId: string }) {
                                     onChange={e => setBrand({ ...brand, color: e.target.value })}
                                     style={{ width: 40, height: 36, border: '1px solid var(--color-border)', borderRadius: 6, background: 'none', padding: 2 }}
                                 />
-                                <code style={{ fontSize: '0.8125rem' }}>{brand.color}</code>
+                                <code style={{ fontSize: '0.875rem' }}>{brand.color}</code>
                             </div>
                         </div>
                     </div>
@@ -207,7 +207,7 @@ export function ClientReports({ domainId }: { domainId: string }) {
                         {brand.logoUrl
                             // eslint-disable-next-line @next/next/no-img-element
                             ? <img src={brand.logoUrl} alt="Your logo" style={{ maxHeight: 40, maxWidth: 160, objectFit: 'contain' }} />
-                            : <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>No logo yet: reports show your agency name instead.</span>}
+                            : <span style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>No logo yet: reports show your agency name instead.</span>}
                         <label className="btn btn-secondary" style={{ cursor: busy ? 'wait' : 'pointer' }}>
                             {busy === 'logo' ? spinner : <ImagePlus size={14} />}
                             {brand.logoUrl ? 'Replace' : 'Upload'}
@@ -252,7 +252,7 @@ export function ClientReports({ domainId }: { domainId: string }) {
                 {settings.history.length ? (
                     <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, borderTop: '1px solid var(--color-border)' }}>
                         {settings.history.map((row, index) => (
-                            <li key={row.id} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', padding: '10px 20px', fontSize: '0.8125rem', borderTop: index ? '1px solid var(--color-border)' : undefined }}>
+                            <li key={row.id} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', padding: '10px 20px', fontSize: '0.875rem', borderTop: index ? '1px solid var(--color-border)' : undefined }}>
                                 <span style={{ fontWeight: 500, minWidth: 130 }}>{monthName(row.month)}</span>
                                 <span style={{ color: 'var(--color-text-secondary)', flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                                     {row.recipients.join(', ')}

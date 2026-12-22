@@ -47,14 +47,14 @@ export function BillingBanner() {
             role="status"
             style={{
                 display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap',
-                padding: '10px 16px', fontSize: '0.8125rem',
-                background: warning ? 'rgba(245,158,11,0.12)' : 'rgba(59,143,243,0.12)',
-                borderBottom: `1px solid ${warning ? '#f59e0b' : '#3B8FF3'}`,
+                padding: '8px 32px', fontSize: '0.875rem',
+                background: warning ? 'var(--color-warning-bg)' : 'var(--brand-soft)',
+                borderBottom: `1px solid ${warning ? 'var(--color-warning)' : 'var(--brand-line)'}`,
                 color: 'var(--color-text-primary)',
             }}
         >
             <span style={{ flex: 1, minWidth: '200px' }}>{banner.message}</span>
-            <Link href="/dashboard/settings?tab=subscription" className="btn btn-primary" style={{ padding: '4px 12px', fontSize: '0.8125rem' }}>
+            <Link href="/dashboard/settings?tab=subscription" className="btn btn-primary" style={{ padding: '4px 12px', fontSize: '0.875rem' }}>
                 {banner.action}
             </Link>
             <button

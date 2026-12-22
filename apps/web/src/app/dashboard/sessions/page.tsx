@@ -213,7 +213,7 @@ export default function SessionsPage() {
                             value={deviceFilter}
                             onChange={(e) => setDeviceFilter(e.target.value as RecordingDevice | '')}
                             className="input"
-                            style={{ width: 'auto', padding: '6px 10px', fontSize: '0.8125rem' }}
+                            style={{ width: 'auto', padding: '6px 10px', fontSize: '0.875rem' }}
                         >
                             {DEVICE_OPTIONS.map(option => (
                                 <option key={option.value} value={option.value}>{option.label}</option>
@@ -224,7 +224,7 @@ export default function SessionsPage() {
                             value={durationFilter}
                             onChange={(e) => setDurationFilter(e.target.value as RecordingDuration | '')}
                             className="input"
-                            style={{ width: 'auto', padding: '6px 10px', fontSize: '0.8125rem' }}
+                            style={{ width: 'auto', padding: '6px 10px', fontSize: '0.875rem' }}
                         >
                             {DURATION_OPTIONS.map(option => (
                                 <option key={option.value} value={option.value}>{option.label}</option>
@@ -300,12 +300,11 @@ export default function SessionsPage() {
                                 return (
                                     <li
                                         key={recording.id}
+                                        className={active ? 'is-selected' : undefined}
                                         style={{
                                             display: 'flex',
                                             alignItems: 'center',
                                             borderBottom: '1px solid var(--color-border)',
-                                            background: active ? 'var(--color-bg-hover)' : undefined,
-                                            boxShadow: active ? 'inset 2px 0 0 var(--brand)' : undefined,
                                         }}
                                     >
                                         <button
@@ -318,14 +317,14 @@ export default function SessionsPage() {
                                                 minWidth: 0,
                                                 display: 'flex',
                                                 alignItems: 'center',
-                                                gap: 10,
-                                                padding: '8px 4px 8px 16px',
+                                                gap: 12,
+                                                padding: '8px 4px 8px 24px',
                                                 background: 'transparent',
                                                 border: 'none',
                                                 cursor: 'pointer',
                                                 textAlign: 'left',
                                                 color: 'var(--color-text-primary)',
-                                                fontSize: '0.8125rem',
+                                                fontSize: '0.875rem',
                                             }}
                                         >
                                             <DeviceIcon size={14} aria-label={device === 'unknown' ? 'Unknown device' : device} style={{ color: 'var(--color-text-secondary)', flexShrink: 0 }} />

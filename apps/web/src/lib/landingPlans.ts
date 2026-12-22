@@ -31,7 +31,7 @@ export function toTiers(plans: Plan[] | undefined): Tier[] {
             period: planPeriod(plan),
             description: plan.tagline ?? '',
             features: plan.bullets ?? [],
-            cta: plan.price <= 0 ? 'Get Started Free' : `Get ${plan.name}`,
+            cta: plan.price <= 0 ? 'Get started free' : `Get ${plan.name}`,
             highlighted: !!plan.badge,
             badge: plan.badge || undefined,
         }));

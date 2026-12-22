@@ -2,7 +2,7 @@
 
 import { useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { BarChart3, Loader } from 'lucide-react';
+import { AuthShell } from '@/components/AuthShell';
 
 function CallbackHandler() {
     const router = useRouter();
@@ -27,40 +27,23 @@ function CallbackHandler() {
         }
     }, [searchParams, router]);
 
+    return <Waiting />;
+}
+
+function Waiting() {
     return (
-        <div style={{
-            minHeight: '100vh',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'var(--color-bg-primary)',
-            gap: 'var(--space-lg)',
-        }}>
-            <BarChart3 size={40} style={{ color: 'var(--color-accent-primary)' }} />
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
-                <Loader size={20} className="spin" style={{ color: 'var(--color-text-secondary)' }} />
-                <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem' }}>
-                    Signing you in...
-                </span>
+        <AuthShell>
+            <div className="loading" role="status">
+                <div className="spinner" />
+                Signing you in…
             </div>
-        </div>
+        </AuthShell>
     );
 }
 
 export default function AuthCallbackPage() {
     return (
-        <Suspense fallback={
-            <div style={{
-                minHeight: '100vh',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: 'var(--color-bg-primary)',
-            }}>
-                <span style={{ color: 'var(--color-text-secondary)' }}>Loading...</span>
-            </div>
-        }>
+        <Suspense fallback={<Waiting />}>
             <CallbackHandler />
         </Suspense>
     );

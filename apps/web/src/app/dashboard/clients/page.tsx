@@ -65,7 +65,7 @@ export default function ClientsPage() {
                         <button
                             key={p}
                             className={`btn ${p === days ? 'btn-primary' : 'btn-secondary'}`}
-                            style={{ padding: '6px 12px', fontSize: '0.8125rem' }}
+                            style={{ padding: '6px 12px', fontSize: '0.875rem' }}
                             aria-pressed={p === days}
                             onClick={() => setDays(p)}
                         >

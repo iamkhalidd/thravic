@@ -114,7 +114,7 @@ export default function RageClicksPage() {
                             placeholder="Search elements or pages…"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            style={{ padding: '6px 10px 6px 30px', fontSize: '0.8125rem' }}
+                            style={{ padding: '6px 10px 6px 30px', fontSize: '0.875rem' }}
                         />
                     </label>
                 }
@@ -149,7 +149,7 @@ export default function RageClicksPage() {
                                                 {pathOf(click.url)}
                                             </div>
                                         </td>
-                                        <td className="num" style={{ fontWeight: 600, color: 'var(--brand)' }}>{Number(click.count).toLocaleString()}</td>
+                                        <td className="num" style={{ fontWeight: 600, color: 'var(--brand-text)' }}>{Number(click.count).toLocaleString()}</td>
                                         <td className="num muted" style={{ paddingRight: 20 }}>
                                             {click.avg_click_count ?? '—'}
                                         </td>

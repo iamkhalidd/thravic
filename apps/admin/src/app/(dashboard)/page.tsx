@@ -222,7 +222,7 @@ export default function AdminOverview() {
                                             </span>
                                         </div>
                                         <div style={{ height: 6, borderRadius: 3, background: 'var(--color-bg-tertiary)', overflow: 'hidden' }}>
-                                            <div style={{ width: `${share}%`, height: '100%', background: p.plan === 'free' ? 'var(--color-text-muted)' : 'var(--brand)' }} />
+                                            <div style={{ width: `${share}%`, height: '100%', background: p.plan === 'free' ? 'var(--color-text-muted)' : 'var(--chart-1)' }} />
                                         </div>
                                     </div>
                                 );

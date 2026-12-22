@@ -77,7 +77,7 @@ export function SitesSettings() {
                                             type="button"
                                             className="btn"
                                             onClick={() => startDelete(site.id)}
-                                            style={{ padding: '4px 10px', fontSize: '0.8125rem', background: 'transparent', color: 'var(--color-error)', border: '1px solid var(--color-error)' }}
+                                            style={{ padding: '4px 10px', fontSize: '0.875rem', background: 'transparent', color: 'var(--color-error)', border: '1px solid var(--color-error)' }}
                                         >
                                             <Trash2 size={14} />
                                             Delete
@@ -90,7 +90,7 @@ export function SitesSettings() {
                                         onSubmit={e => { e.preventDefault(); deleteSite(site); }}
                                         style={{ display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 360, marginTop: 12 }}
                                     >
-                                        <label htmlFor={`delete-site-${site.id}`} style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>
+                                        <label htmlFor={`delete-site-${site.id}`} style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
                                             Type <strong style={{ color: 'var(--color-text-primary)' }}>{site.domain}</strong> to delete this {kind}
                                         </label>
                                         <input
@@ -105,14 +105,14 @@ export function SitesSettings() {
                                             autoFocus
                                         />
                                         {error && (
-                                            <p id="delete-site-error" role="alert" style={{ color: 'var(--color-error)', fontSize: '0.8125rem', margin: 0 }}>{error}</p>
+                                            <p id="delete-site-error" role="alert" style={{ color: 'var(--color-error)', fontSize: '0.875rem', margin: 0 }}>{error}</p>
                                         )}
                                         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                                             <button
                                                 type="submit"
                                                 className="btn"
                                                 disabled={deleting || confirmation.trim() !== site.domain}
-                                                style={{ background: 'var(--color-error)', color: '#fff', border: '1px solid var(--color-error)' }}
+                                                style={{ background: 'var(--color-error)', color: 'var(--color-bg-card)', border: '1px solid var(--color-error)' }}
                                             >
                                                 {deleting ? <Loader size={16} className="spin" /> : <Trash2 size={16} />}
                                                 {deleting ? 'Deleting…' : `Delete ${kind}`}

@@ -80,7 +80,7 @@ export default function GrowthPage() {
                                         </span>
                                     </div>
                                     <div style={{ height: 10, borderRadius: 5, background: 'var(--color-bg-hover)', overflow: 'hidden' }}>
-                                        <div style={{ width: `${width}%`, height: '100%', background: 'var(--brand)', borderRadius: 5 }} />
+                                        <div style={{ width: `${width}%`, height: '100%', background: 'var(--chart-1)', borderRadius: 5 }} />
                                     </div>
                                 </div>
                             );

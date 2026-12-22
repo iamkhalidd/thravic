@@ -15,19 +15,18 @@ export interface ChartColors {
 }
 
 const FALLBACK: ChartColors = {
-    series: ['#ff5a1f', '#3987e5', '#199e70'],
-    grid: 'rgba(255,255,255,0.06)',
-    axis: '#737883',
-    bar: 'rgba(255,90,31,0.22)',
-    text: '#f4f5f6',
-    muted: '#737883',
-    surface: '#08090a',
+    series: ['#014baa', '#c4622d', '#12876b'],
+    grid: '#e7ddd6',
+    axis: '#5a657e',
+    bar: '#dce7f6',
+    text: '#0a1b3d',
+    muted: '#5a657e',
+    surface: '#fffdfb',
 };
 
 /**
  * Chart colors from the CSS tokens in globals.css (--chart-*), re-read when the
  * theme changes. SVG attributes can't take var(), so charts get resolved values.
- * The palette is the dataviz reference palette, validated on both card surfaces.
  */
 export function useChartColors(): ChartColors {
     const { resolvedTheme } = useTheme();

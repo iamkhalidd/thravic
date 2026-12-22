@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import '@/styles/globals.css';
-import '@/styles/glass.css';
+import '@/styles/site.css';
 import { ToastProvider, RouteErrorBoundary } from '@/components';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import SiteTracker from '@/components/SiteTracker';
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
     themeColor: [
-        { media: '(prefers-color-scheme: dark)', color: '#000000' },
-        { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+        { media: '(prefers-color-scheme: dark)', color: '#07142E' },
+        { media: '(prefers-color-scheme: light)', color: '#F8F3F0' },
     ],
 };
 
@@ -114,12 +114,12 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" data-theme="dark" suppressHydrationWarning>
+        <html lang="en" data-theme="light" suppressHydrationWarning>
             <head>
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
                 <link
-                    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+                    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Roboto:wght@400;500;600&display=swap"
                     rel="stylesheet"
                 />
                 <script
@@ -128,7 +128,7 @@ export default function RootLayout({
                 />
             </head>
             <body>
-                <ThemeProvider attribute="data-theme" defaultTheme="dark">
+                <ThemeProvider attribute="data-theme" defaultTheme="light">
                     <ToastProvider>
                         <RouteErrorBoundary>
                             {children}

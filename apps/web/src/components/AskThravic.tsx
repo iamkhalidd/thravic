@@ -225,23 +225,13 @@ export function AskThravic({ pathname }: { pathname: string }) {
                 aria-expanded={open}
                 aria-controls="ask-thravic"
                 title="Ask Thravic (Ctrl+K)"
-                className={open ? undefined : 'ask-glow'}
-                style={{
-                    display: 'flex', alignItems: 'center', gap: '6px',
-                    padding: '5px 10px',
-                    background: open ? 'var(--color-bg-hover)' : 'var(--color-bg-primary)',
-                    border: `1px solid ${open ? 'var(--color-accent-primary)' : 'var(--brand)'}`,
-                    borderRadius: '6px', cursor: 'pointer',
-                    fontSize: '0.8125rem', color: 'var(--color-text-primary)',
-                    whiteSpace: 'nowrap',
-                }}
+                className="dash-control is-primary"
             >
-                <Sparkles size={13} aria-hidden="true" />
+                <Sparkles size={16} aria-hidden="true" />
                 <span>Ask{isNarrow ? '' : ' Thravic'}</span>
             </button>
 
-            {/* Rendered into <body>: the top bar's backdrop-filter would otherwise become
-                the containing block for this fixed panel and squeeze it to the bar's height. */}
+            {/* Rendered into <body> so the panel sits above the sticky top bar. */}
             {open && typeof document !== 'undefined' && createPortal(
                 <aside
                     id="ask-thravic"
@@ -252,12 +242,12 @@ export function AskThravic({ pathname }: { pathname: string }) {
                         width: isNarrow ? '100%' : 400,
                         background: 'var(--color-bg-card)',
                         borderLeft: isNarrow ? 'none' : '1px solid var(--color-border)',
-                        boxShadow: 'var(--shadow-lg, 0 10px 30px rgba(0,0,0,0.15))',
+                        boxShadow: 'var(--shadow-lg)',
                         zIndex: 70, display: 'flex', flexDirection: 'column',
                     }}
                 >
                     <div style={{
-                        display: 'flex', alignItems: 'center', gap: 8, padding: '0 12px 0 16px', height: 52, flexShrink: 0,
+                        display: 'flex', alignItems: 'center', gap: 8, padding: '0 12px 0 16px', height: 64, flexShrink: 0,
                         borderBottom: '1px solid var(--color-border)',
                     }}>
                         <Sparkles size={16} aria-hidden="true" />
@@ -290,7 +280,7 @@ export function AskThravic({ pathname }: { pathname: string }) {
                         ) : messages.length === 0 ? (
                             <div>
                                 <p style={{ margin: '0 0 4px', fontSize: '0.875rem', fontWeight: 500 }}>Ask about your {app ? 'app' : 'site'} in your own words.</p>
-                                <p style={{ margin: '0 0 14px', fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>
+                                <p style={{ margin: '0 0 14px', fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
                                     Answers come from your own data. Any language is fine.
                                 </p>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -304,7 +294,7 @@ export function AskThravic({ pathname }: { pathname: string }) {
                         ) : messages.map((m, i) => m.role === 'user' ? (
                             <div key={i} style={{
                                 alignSelf: 'flex-end', maxWidth: '85%', padding: '8px 12px',
-                                background: 'var(--color-bg-tertiary)', borderRadius: 12,
+                                background: 'var(--brand)', color: 'var(--on-brand)', borderRadius: 12,
                                 fontSize: '0.875rem', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere',
                             }}>{m.content}</div>
                         ) : (
@@ -317,7 +307,7 @@ export function AskThravic({ pathname }: { pathname: string }) {
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 14px', marginTop: 8 }}>
                                         {m.links.map(link => (
                                             <Link key={link.href} href={link.href} onClick={() => isNarrow && setOpen(false)}
-                                                style={{ fontSize: '0.8125rem', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                                                style={{ fontSize: '0.875rem', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                                                 See {link.label} <ArrowRight size={13} aria-hidden="true" />
                                             </Link>
                                         ))}
@@ -326,7 +316,7 @@ export function AskThravic({ pathname }: { pathname: string }) {
                             </div>
                         ))}
                         {busy && (
-                            <div style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)' }} role="status">Looking at your data…</div>
+                            <div style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)' }} role="status">Looking at your data…</div>
                         )}
                     </div>
 
@@ -336,8 +326,8 @@ export function AskThravic({ pathname }: { pathname: string }) {
                             style={{ padding: 12, borderTop: '1px solid var(--color-border)', flexShrink: 0 }}
                         >
                             <div style={{
-                                display: 'flex', alignItems: 'flex-end', gap: 8, padding: '6px 6px 6px 12px',
-                                border: '1px solid var(--color-border)', borderRadius: 10, background: 'var(--color-bg-primary)',
+                                display: 'flex', alignItems: 'flex-end', gap: 8, padding: '4px 4px 4px 12px',
+                                border: '1px solid var(--color-border)', borderRadius: 12, background: 'var(--color-bg-primary)',
                             }}>
                                 <textarea
                                     ref={inputRef}
@@ -354,18 +344,18 @@ export function AskThravic({ pathname }: { pathname: string }) {
                                     style={{
                                         flex: 1, resize: 'none', border: 'none', outline: 'none', background: 'transparent',
                                         color: 'var(--color-text-primary)', font: 'inherit', fontSize: '0.875rem',
-                                        maxHeight: 120, padding: '5px 0', fieldSizing: 'content',
+                                        maxHeight: 120, padding: '6px 0', fieldSizing: 'content',
                                     } as React.CSSProperties}
                                 />
                                 <button type="submit" disabled={!canAsk || !input.trim()} aria-label="Send" title="Send" style={{
-                                    ...iconButton, width: 30, height: 30, borderRadius: 8,
-                                    background: canAsk && input.trim() ? 'var(--color-text-primary)' : 'var(--color-bg-tertiary)',
-                                    color: canAsk && input.trim() ? 'var(--color-bg-primary)' : 'var(--color-text-muted)',
+                                    ...iconButton, width: 32, height: 32, borderRadius: 8,
+                                    background: canAsk && input.trim() ? 'var(--brand)' : 'var(--color-bg-tertiary)',
+                                    color: canAsk && input.trim() ? 'var(--on-brand)' : 'var(--color-text-muted)',
                                 }}>
                                     <ArrowUp size={16} />
                                 </button>
                             </div>
-                            <div style={{ fontSize: '0.6875rem', color: 'var(--color-text-muted)', marginTop: 6, display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                            <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginTop: 6, display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                                 <span>AI answers can be wrong; check the page linked.</span>
                                 {usage && <span style={{ whiteSpace: 'nowrap' }}>{usage.left} left today</span>}
                             </div>
@@ -381,12 +371,12 @@ export function AskThravic({ pathname }: { pathname: string }) {
 const iconButton: React.CSSProperties = {
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     width: 32, height: 32, padding: 0, flexShrink: 0,
-    background: 'transparent', border: 'none', borderRadius: 6,
+    background: 'transparent', border: 'none', borderRadius: 8,
     color: 'var(--color-text-secondary)', cursor: 'pointer',
 };
 
 const suggestionStyle: React.CSSProperties = {
     textAlign: 'left', padding: '8px 12px',
     background: 'var(--color-bg-primary)', border: '1px solid var(--color-border)', borderRadius: 8,
-    fontSize: '0.8125rem', color: 'var(--color-text-primary)', cursor: 'pointer', font: 'inherit',
+    fontSize: '0.875rem', color: 'var(--color-text-primary)', cursor: 'pointer', font: 'inherit',
 };

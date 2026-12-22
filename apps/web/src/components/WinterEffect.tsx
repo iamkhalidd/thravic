@@ -4,8 +4,8 @@
  * Seasonal snowfall: Dec to Feb only. Delete this file and the
  * <WinterEffect /> line in app/layout.tsx to remove it.
  *
- * Falling snow on a canvas, frosty screen edges, and snow that settles on the
- * nav, the main calls to action and the content cards, with icicles that drip.
+ * Falling snow on a canvas, frosty screen edges, and snow that settles on
+ * the main calls to action and the content cards, with icicles that drip.
  * Plain canvas and SVG, no dependencies. Everything is built after mount and
  * removed again on unmount, so the server render never sees it.
  */
@@ -15,23 +15,14 @@ import { usePathname } from 'next/navigation';
 
 /* ── What the snow settles on ── */
 const TARGETS = {
-    nav: ['.lp-bar'],
-    ctas: ['.lp-hero-content .btn-primary', '.lp-cta-box .btn-primary', '.lp-plan > a'],
-    cards: ['.lp-step', '.lp-also', '.lp-checks', '.lp-plan', '.lp-cta-box', '.lp-hero-preview', '.lp-shot', '.lp-video'],
+    ctas: ['.lp-hero .btn-primary', '.lp-center .btn-cream', '.lp-plan > a'],
+    cards: ['.lp-panel', '.lp-plan'],
 };
-
-/*
- * The glass buttons clip their shine sweep with overflow:hidden, which would
- * also clip a drift. For these only, the sweep is redone with a moving
- * background inside the button's own rounded shape, so overflow can be visible.
- * Any other element with overflow other than visible is skipped.
- */
-const UNCLIP = '.glass-scope :is(.btn-primary, .btn-secondary)';
 
 /* App screens keep a calm surface: no snow there */
 const SKIP_ROUTES = ['/dashboard', '/demo', '/share', '/auth'];
 
-/* The nav sits at 50, the phone menu at 49, the phone sticky CTA at 40 */
+/* The header sits at 50 */
 const Z_SNOW = 30;
 const Z_FROST = 29;
 
@@ -59,18 +50,6 @@ const CSS = `
 @keyframes wfx-twinkle { 0%, 100% { opacity: .1; transform: scale(.5); } 50% { opacity: 1; transform: scale(1.2); } }
 .wfx-glint { transform-box: fill-box; transform-origin: center; animation: wfx-twinkle var(--d, 2.6s) ease-in-out var(--dl, 0s) infinite; }
 svg.wfx-cap.wfx-cap.wfx-cap { transform: none !important; transition: none !important; max-width: none; }
-.wfx-unclip.wfx-unclip.wfx-unclip { overflow: visible !important; }
-.glass-scope .wfx-unclip.wfx-unclip.wfx-unclip::after {
-  border-radius: inherit;
-  transform: none !important;
-  background-size: 300% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: 115% 0;
-}
-.glass-scope :is(.lp-hero-content, .lp-cta-box, .lp-sticky-cta) .wfx-unclip.wfx-unclip::after { animation-name: wfx-idle; }
-@media (hover: hover) { .glass-scope .wfx-unclip.wfx-unclip.wfx-unclip:hover::after { animation-name: wfx-sweep; } }
-@keyframes wfx-sweep { from { background-position: 115% 0; } to { background-position: -15% 0; } }
-@keyframes wfx-idle { 0%, 72% { background-position: 115% 0; } 88%, 100% { background-position: -15% 0; } }
 `;
 
 const DEFS = `
@@ -106,7 +85,7 @@ type Cap = {
     w: number; h: number; r: number; k: number; pts: Pt[];
     bumps: { c: number; s: number; a: number }[]; waves: { f: number; p: number; a: number }[];
     growth: number; drawn: number; rect: DOMRect | null; on: boolean;
-    ro: ResizeObserver; restorePos: boolean; unclipped: boolean;
+    ro: ResizeObserver; restorePos: boolean;
 };
 type Flake = {
     layer: 0 | 1 | 2; kind: 0 | 1; x: number; y: number; size: number; vy: number;
@@ -209,12 +188,7 @@ function startWinter(): () => void {
     const snowCap = (el: HTMLElement) => {
         if (capped.has(el) || el.tagName === 'DETAILS') return;
         const cs = getComputedStyle(el);
-        let unclipped = false;
-        if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') {
-            if (!el.matches(UNCLIP)) return;
-            el.classList.add('wfx-unclip');
-            unclipped = true;
-        }
+        if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') return;
         capped.add(el);
         const restorePos = cs.position === 'static';
         if (restorePos) el.style.position = 'relative';
@@ -254,7 +228,7 @@ function startWinter(): () => void {
             el, svg, drift, hi, glints, icicles: [],
             w: 0, h: 0, r: 0, k: 1, pts: [], bumps: [], waves: [],
             growth: START_GROWTH, drawn: -1, rect: null, on: false,
-            ro: new ResizeObserver(() => measure(cap)), restorePos, unclipped,
+            ro: new ResizeObserver(() => measure(cap)), restorePos,
         };
         el.appendChild(svg);
         measure(cap);
@@ -285,7 +259,7 @@ function startWinter(): () => void {
     };
 
     const scan = () => {
-        const all = [...TARGETS.nav, ...TARGETS.ctas, ...TARGETS.cards].join(',');
+        const all = [...TARGETS.ctas, ...TARGETS.cards].join(',');
         doc.querySelectorAll<HTMLElement>(all).forEach(snowCap);
     };
     // Again shortly after: client-loaded content and reveal-on-scroll pieces
@@ -401,7 +375,6 @@ function startWinter(): () => void {
             c.ro.disconnect();
             c.svg.remove();
             if (c.restorePos) c.el.style.position = '';
-            if (c.unclipped) c.el.classList.remove('wfx-unclip');
         }
         caps.length = 0;
     });

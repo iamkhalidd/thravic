@@ -127,7 +127,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <aside className={`admin-sidebar${sidebarOpen ? ' open' : ''}`}>
                 <div className="sidebar-header">
                     <Link href="/" aria-label="Admin overview" style={{ display: 'inline-flex' }}>
-                        <ThemedLogo height={20} />
+                        <ThemedLogo height={24} onBlue />
                     </Link>
                     <span className="sidebar-badge">Admin</span>
                     <button

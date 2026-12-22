@@ -441,7 +441,7 @@ function SettingsPageInner() {
                                         )}
                                         <div style={{ minWidth: 0 }}>
                                             <div style={{ fontWeight: 500, fontSize: '0.875rem', textTransform: 'capitalize' }}>{user?.auth_provider || 'Email'}</div>
-                                            <div style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user?.email}</div>
+                                            <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user?.email}</div>
                                         </div>
                                     </div>
                                     <span className="badge">Active</span>
@@ -518,7 +518,7 @@ function SettingsPageInner() {
                                     {saving ? 'Saving…' : saved ? 'Saved' : 'Save profile'}
                                 </button>
                                 {profileError && (
-                                    <p role="alert" style={{ color: 'var(--color-error)', fontSize: '0.8125rem', margin: 0 }}>{profileError}</p>
+                                    <p role="alert" style={{ color: 'var(--color-error)', fontSize: '0.875rem', margin: 0 }}>{profileError}</p>
                                 )}
                             </div>
                         </div>
@@ -560,14 +560,14 @@ function SettingsPageInner() {
                                         autoFocus
                                     />
                                     {deleteError && (
-                                        <p id="delete-error" role="alert" style={{ color: 'var(--color-error)', fontSize: '0.8125rem', margin: 0 }}>{deleteError}</p>
+                                        <p id="delete-error" role="alert" style={{ color: 'var(--color-error)', fontSize: '0.875rem', margin: 0 }}>{deleteError}</p>
                                     )}
                                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                                         <button
                                             type="submit"
                                             className="btn"
                                             disabled={deleting || !deleteConfirmation.trim()}
-                                            style={{ background: 'var(--color-error)', color: '#fff', border: '1px solid var(--color-error)' }}
+                                            style={{ background: 'var(--color-error)', color: 'var(--color-bg-card)', border: '1px solid var(--color-error)' }}
                                         >
                                             {deleting ? <Loader size={16} className="spin" /> : <Trash2 size={16} />}
                                             {deleting ? 'Deleting…' : 'Delete my account'}
@@ -638,13 +638,13 @@ function SettingsPageInner() {
                             }
                         >
                             {current?.currentPeriodEnd && current.state === 'active' && (
-                                <p style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>
+                                <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
                                     Active until {shortDate(current.currentPeriodEnd)}. Plans don&apos;t renew automatically;
                                     we email you a week before. Renewing early adds a month to this date.
                                 </p>
                             )}
                             {current?.state === 'grace' && current.currentPeriodEnd && current.graceEndsAt && (
-                                <p style={{ fontSize: '0.8125rem', color: 'var(--color-warning)' }}>
+                                <p style={{ fontSize: '0.875rem', color: 'var(--color-warning)' }}>
                                     Your {current.paidPlanName} plan ended on {shortDate(current.currentPeriodEnd)}.
                                     Renew by {shortDate(current.graceEndsAt)} to keep its features.
                                 </p>
@@ -662,7 +662,7 @@ function SettingsPageInner() {
                                     className="btn btn-ghost"
                                     onClick={() => setShowPromoInput(!showPromoInput)}
                                     aria-expanded={showPromoInput}
-                                    style={{ fontSize: '0.8125rem', padding: '4px 8px' }}
+                                    style={{ fontSize: '0.875rem', padding: '4px 8px' }}
                                 >
                                     {showPromoInput ? <X size={14} /> : <Tag size={14} />}
                                     {showPromoInput ? 'Close' : 'Promo code'}
@@ -687,7 +687,7 @@ function SettingsPageInner() {
                                         {validatingPromo ? 'Checking…' : 'Apply'}
                                     </button>
                                     {promoResult && (
-                                        <span role="status" style={{ fontSize: '0.8125rem', display: 'inline-flex', alignItems: 'center', gap: 4, color: promoResult.valid ? 'var(--color-success)' : 'var(--color-error)' }}>
+                                        <span role="status" style={{ fontSize: '0.875rem', display: 'inline-flex', alignItems: 'center', gap: 4, color: promoResult.valid ? 'var(--color-success)' : 'var(--color-error)' }}>
                                             {promoResult.valid ? <Check size={14} aria-hidden="true" /> : <AlertCircle size={14} aria-hidden="true" />}
                                             {promoResult.valid
                                                 ? (promoResult.discount_type === 'percentage' ? `${promoResult.discount_value}% off` : `₦${promoResult.discount_value?.toLocaleString()} off`)
@@ -724,7 +724,7 @@ function SettingsPageInner() {
                                                 <span style={{ fontSize: '1.5rem', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
                                                     {formatPlanPrice(plan.price, plan.currency)}
                                                 </span>
-                                                <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.8125rem' }}>
+                                                <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem' }}>
                                                     {planPeriod({ price: plan.price, interval: plan.interval as 'monthly' | 'yearly' })}
                                                 </span>
                                             </div>
@@ -739,7 +739,7 @@ function SettingsPageInner() {
                                                 flex: 1,
                                             }}>
                                                 {plan.features.map((feature, i) => (
-                                                    <li key={i} className="flex items-center gap-sm" style={{ fontSize: '0.8125rem' }}>
+                                                    <li key={i} className="flex items-center gap-sm" style={{ fontSize: '0.875rem' }}>
                                                         <Check size={14} aria-hidden="true" style={{ color: 'var(--color-success)', flexShrink: 0 }} />
                                                         {feature}
                                                     </li>
@@ -777,7 +777,7 @@ function SettingsPageInner() {
                 {activeTab === 'notifications' && (
                     <ChartCard flush title="Email notifications" subtitle="Choose which emails you receive. Changes save as you make them.">
                         {notificationError && (
-                            <p role="alert" style={{ padding: '0 20px', margin: '8px 0 0', fontSize: '0.8125rem', color: 'var(--color-error)' }}>
+                            <p role="alert" style={{ padding: '0 20px', margin: '8px 0 0', fontSize: '0.875rem', color: 'var(--color-error)' }}>
                                 {notificationError}
                             </p>
                         )}
@@ -792,39 +792,18 @@ function SettingsPageInner() {
                                         <div id={`notif-${key}`} style={{ fontWeight: 500, fontSize: '0.875rem' }}>
                                             {NOTIFICATION_COPY[key]?.label ?? key}
                                         </div>
-                                        <div style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)', marginTop: 2 }}>
+                                        <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', marginTop: 2 }}>
                                             {NOTIFICATION_COPY[key]?.description}
                                         </div>
                                     </div>
                                     <button
                                         type="button"
                                         role="switch"
+                                        className="switch"
                                         aria-checked={value}
                                         aria-labelledby={`notif-${key}`}
                                         onClick={() => toggleNotification(key)}
-                                        style={{
-                                            width: '40px',
-                                            height: '22px',
-                                            borderRadius: 'var(--radius-full)',
-                                            background: value ? 'var(--color-text-primary)' : 'var(--color-bg-tertiary)',
-                                            border: '1px solid var(--color-border)',
-                                            cursor: 'pointer',
-                                            position: 'relative',
-                                            transition: 'background var(--transition-fast)',
-                                            flexShrink: 0,
-                                        }}
-                                    >
-                                        <span style={{
-                                            position: 'absolute',
-                                            top: '2px',
-                                            left: value ? '20px' : '2px',
-                                            width: '16px',
-                                            height: '16px',
-                                            borderRadius: 'var(--radius-full)',
-                                            background: value ? 'var(--color-bg-primary)' : 'var(--color-text-muted)',
-                                            transition: 'left var(--transition-fast)',
-                                        }} />
-                                    </button>
+                                    />
                                 </div>
                             ))}
                         </div>
@@ -846,13 +825,13 @@ function SettingsPageInner() {
                                 <li key={item.type} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 20px', borderTop: index ? '1px solid var(--color-border)' : undefined }}>
                                     <div style={{ flex: 1, minWidth: 0 }}>
                                         <div style={{ fontWeight: 500, fontSize: '0.875rem' }}>{item.label}</div>
-                                        <div style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)', marginTop: 2 }}>{item.description}</div>
+                                        <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', marginTop: 2 }}>{item.description}</div>
                                     </div>
                                     <button
                                         onClick={() => handleExport(item.type)}
                                         disabled={!selectedDomainId}
                                         className="btn btn-secondary"
-                                        style={{ padding: '6px 12px', fontSize: '0.8125rem' }}
+                                        style={{ padding: '6px 12px', fontSize: '0.875rem' }}
                                     >
                                         <Download size={14} />
                                         Download CSV
@@ -861,13 +840,13 @@ function SettingsPageInner() {
                             ))}
                         </ul>
                         {exportError && (
-                            <p role="alert" style={{ padding: '0 20px 12px', fontSize: '0.8125rem', color: 'var(--color-error)' }}>
+                            <p role="alert" style={{ padding: '0 20px 12px', fontSize: '0.875rem', color: 'var(--color-error)' }}>
                                 {exportError}
                             </p>
                         )}
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '12px 20px', borderTop: '1px solid var(--color-border)', background: 'var(--color-bg-tertiary)' }}>
                             <Shield size={14} aria-hidden="true" style={{ color: 'var(--color-text-secondary)', flexShrink: 0, marginTop: 2 }} />
-                            <p style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)', margin: 0 }}>
+                            <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', margin: 0 }}>
                                 Exports are available on the Pro plan and above. Only the site owner can export its data.
                             </p>
                         </div>
@@ -905,7 +884,7 @@ const sectionTitle: React.CSSProperties = {
 const fieldLabel: React.CSSProperties = {
     display: 'block',
     marginBottom: 6,
-    fontSize: '0.8125rem',
+    fontSize: '0.875rem',
     fontWeight: 500,
     color: 'var(--color-text-secondary)',
 };

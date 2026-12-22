@@ -176,7 +176,7 @@ export default function RevenuePage() {
                         <XAxis dataKey="month" tick={axisTick} tickLine={false} axisLine={false} />
                         <YAxis tick={axisTick} tickLine={false} axisLine={false} tickFormatter={(v: number) => `₦${(v / 1000).toFixed(0)}k`} />
                         <Tooltip contentStyle={tooltipStyle} formatter={(v: number) => naira(v)} cursor={{ fill: 'var(--color-bg-hover)' }} />
-                        <Bar dataKey="revenue" name="Received" fill="var(--brand)" radius={[3, 3, 0, 0]} maxBarSize={28} />
+                        <Bar dataKey="revenue" name="Received" fill="var(--chart-1)" radius={[3, 3, 0, 0]} maxBarSize={28} />
                     </BarChart>
                 </ResponsiveContainer>
             </div>

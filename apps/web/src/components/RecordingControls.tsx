@@ -67,11 +67,11 @@ export default function RecordingControls({
                     <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <span aria-hidden style={{
                             width: 8, height: 8, borderRadius: '50%',
-                            background: on ? (limitReached ? '#f59e0b' : '#22c55e') : 'var(--color-text-muted)',
+                            background: on ? (limitReached ? 'var(--color-warning)' : 'var(--color-success)') : 'var(--color-text-muted)',
                         }} />
-                        {on ? (limitReached ? 'Recording paused — daily limit reached' : 'Recording on') : 'Recording off'}
+                        {on ? (limitReached ? 'Recording paused, daily limit reached' : 'Recording on') : 'Recording off'}
                     </div>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', marginTop: 2 }}>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginTop: 2 }}>
                         {locked ? (
                             <>Session recording needs the Pro plan. <Link href="/dashboard/settings" style={{ textDecoration: 'underline' }}>Upgrade</Link></>
                         ) : on ? (
@@ -177,7 +177,7 @@ export default function RecordingControls({
                 </div>
             )}
 
-            {error && <p role="alert" style={{ color: '#ef4444', fontSize: '0.875rem', marginTop: 'var(--space-sm)' }}>{error}</p>}
+            {error && <p role="alert" style={{ color: 'var(--color-error)', fontSize: '0.875rem', marginTop: 'var(--space-sm)' }}>{error}</p>}
         </div>
     );
 }

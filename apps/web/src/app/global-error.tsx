@@ -11,15 +11,15 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
 
     return (
         <html lang="en">
-            <body style={{ margin: 0, minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#000', color: '#f4f5f6', fontFamily: 'Inter, -apple-system, sans-serif' }}>
+            <body style={{ margin: 0, minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#F8F3F0', color: '#0A1B3D', fontFamily: 'Roboto, -apple-system, sans-serif' }}>
                 <div style={{ maxWidth: 420, textAlign: 'center', padding: 24 }}>
                     <h1 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: 8 }}>Thravic hit a problem</h1>
-                    <p style={{ fontSize: '0.875rem', color: '#8a8f98', marginBottom: 20 }}>
+                    <p style={{ fontSize: '0.875rem', color: '#4C5873', marginBottom: 20 }}>
                         It has been reported. Try again in a moment.
                     </p>
                     <button
                         onClick={reset}
-                        style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.15)', background: '#08090a', color: '#f4f5f6', cursor: 'pointer' }}
+                        style={{ padding: '8px 16px', borderRadius: 8, border: '1px solid #014BAA', background: '#014BAA', color: '#F8F3F0', fontWeight: 600, cursor: 'pointer' }}
                     >
                         Try again
                     </button>

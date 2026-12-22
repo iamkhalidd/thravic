@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ThemedLogo } from '@/components/ThemedLogo';
+import { LogoMark, ThemedLogo } from '@/components/ThemedLogo';
 import { usePathname, useRouter } from 'next/navigation';
 import {
     LayoutDashboard,
@@ -27,7 +27,7 @@ import {
     RefreshCw,
     Download,
     PanelLeftClose,
-    PanelLeftOpen,
+    Plus,
     Menu,
     X,
     AlertTriangle,
@@ -55,7 +55,6 @@ import { ImpersonationBanner } from '@/components/ImpersonationBanner';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import { AskThravic } from '@/components/AskThravic';
-import FlowBackdrop from '@/components/glass/FlowBackdrop';
 
 // Pages that read useApiRange().compare; elsewhere the Compare button would do nothing
 const COMPARE_PAGES = ['/dashboard', '/dashboard/traffic/trends', '/dashboard/traffic/sources', '/dashboard/behavior/pages'];
@@ -171,17 +170,15 @@ function NavItem({ item, pathname, collapsed }: NavItemProps) {
                 width: '100%',
                 display: 'flex',
                 alignItems: 'center',
-                gap: collapsed ? '0' : '10px',
+                gap: collapsed ? '0' : '12px',
                 height: '32px',
+                flexShrink: 0,
                 padding: collapsed ? '0' : '0 12px',
                 justifyContent: collapsed ? 'center' : 'flex-start',
-                background: 'transparent',
                 borderRadius: '8px',
-                color: isActive ? 'var(--color-text-primary)' : 'var(--color-text-secondary)',
-                fontSize: '0.8125rem',
-                fontWeight: isActive ? 500 : 400,
+                fontSize: '0.875rem',
+                fontWeight: isActive ? 600 : 400,
                 textDecoration: 'none',
-                transition: 'color 120ms ease, background-color 120ms ease',
                 position: 'relative',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
@@ -222,7 +219,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
 
     // Detect mobile — must be in useEffect to avoid SSR mismatch
     useEffect(() => {
-        const check = () => setIsMobile(window.innerWidth < 1024);
+        const check = () => setIsMobile(window.innerWidth <= 1024);
         check();
         window.addEventListener('resize', check);
         return () => window.removeEventListener('resize', check);
@@ -277,9 +274,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
 
     return (
         // tf-block: thravic.com's own tracker never records the dashboard.
-        // glass-scope + dash-glass: frosted panels over the visitor flow lines (glass.css).
-        <div className="tf-block glass-scope dash-glass" style={{ display: 'flex', minHeight: '100vh' }}>
-            <FlowBackdrop intensity={0.55} />
+        <div className="tf-block" style={{ display: 'flex', minHeight: '100vh' }}>
 
             {/* ── Sidebar ── */}
             <aside
@@ -291,9 +286,8 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: (sidebarCollapsed && !isMobile) ? 'center' : 'space-between',
-                    padding: (sidebarCollapsed && !isMobile) ? '16px 0' : '0 12px 0 16px',
-                    height: '56px',
-                    borderBottom: '1px solid var(--color-sidebar-border)',
+                    padding: (sidebarCollapsed && !isMobile) ? '0' : '0 12px 0 24px',
+                    height: '64px',
                     flexShrink: 0,
                 }}>
                     {(!sidebarCollapsed || isMobile) && (
@@ -301,55 +295,57 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                             display: 'flex', alignItems: 'center', gap: '8px',
                             textDecoration: 'none', color: 'var(--color-text-primary)',
                         }}>
-                            <ThemedLogo height={22} />
+                            <ThemedLogo height={28} onBlue />
                         </Link>
                     )}
                     {sidebarCollapsed && !isMobile && (
-                        // The favicon (app/icon.tsx) stands in for the wordmark and opens the sidebar again.
+                        // The mark stands in for the wordmark and opens the sidebar again.
                         <button
                             onClick={toggleSidebar}
                             title="Expand sidebar"
                             aria-label="Expand sidebar"
-                            style={{ padding: 0, background: 'transparent', border: 'none', cursor: 'pointer', display: 'flex' }}
+                            className="dash-nav-item"
+                            style={{ width: 40, height: 40, padding: 0, border: 'none', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                         >
-                            <img src="/icon" alt="" width={28} height={28} style={{ borderRadius: '6px' }} />
+                            <LogoMark size={28} />
                         </button>
                     )}
                     {(!sidebarCollapsed || isMobile) && <button
                         onClick={toggleSidebar}
-                        title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                        title={isMobile ? 'Close menu' : 'Collapse sidebar'}
+                        aria-label={isMobile ? 'Close menu' : 'Collapse sidebar'}
+                        className="dash-nav-item"
                         style={{
-                            padding: '4px',
-                            background: 'transparent',
+                            width: 40, height: 40, padding: 0,
                             border: 'none',
                             cursor: 'pointer',
-                            color: 'var(--color-text-muted)',
                             display: 'flex',
                             alignItems: 'center',
-                            borderRadius: '4px',
+                            justifyContent: 'center',
+                            borderRadius: '8px',
                             flexShrink: 0,
-                            marginLeft: sidebarCollapsed ? '0' : 'auto',
                         }}
                     >
-                        {sidebarCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+                        <PanelLeftClose size={16} aria-hidden="true" />
                     </button>}
                 </div>
 
                 {/* Domain Selector */}
-                {!sidebarCollapsed && (
-                    <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--color-sidebar-border)', flexShrink: 0 }}>
+                {(!sidebarCollapsed || isMobile) && (
+                    <div style={{ padding: '8px 12px', flexShrink: 0 }}>
                         <div style={{ position: 'relative' }}>
                             <button
                                 className="dash-site-picker"
                                 onClick={() => setDomainDropdownOpen(!domainDropdownOpen)}
+                                aria-expanded={domainDropdownOpen}
                                 style={{
                                     width: '100%', display: 'flex', alignItems: 'center',
                                     justifyContent: 'space-between',
-                                    height: '32px', padding: '0 10px',
+                                    height: '40px', padding: '0 12px',
                                     background: 'var(--color-bg-primary)',
                                     border: '1px solid var(--color-border)',
                                     borderRadius: '8px', cursor: 'pointer',
-                                    fontSize: '0.8125rem', color: 'var(--color-text-primary)',
+                                    fontSize: '0.875rem', color: 'var(--color-text-primary)',
                                 }}
                             >
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
@@ -358,23 +354,22 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                                         {(appSelected && currentDomain?.name) || currentDomain?.domain || 'Select property'}
                                     </span>
                                     {currentDomain?.paused && (
-                                        <span style={{ fontSize: '0.6875rem', color: 'var(--color-text-muted)', flexShrink: 0 }}>Paused</span>
+                                        <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', flexShrink: 0 }}>Paused</span>
                                     )}
                                 </div>
                                 <ChevronDown size={14} style={{ color: 'var(--color-text-muted)', flexShrink: 0 }} />
                             </button>
                             {domainDropdownOpen && (
-                                <div className="glass-solid" style={{
+                                <div className="pop" style={{
                                     position: 'absolute', top: '100%', left: 0, right: 0,
-                                    marginTop: '4px', background: 'var(--color-bg-card)',
-                                    border: '1px solid var(--color-border)', borderRadius: '10px',
-                                    boxShadow: 'var(--shadow-md)', zIndex: 100, maxHeight: '200px', overflow: 'auto',
+                                    marginTop: '4px', padding: '4px',
+                                    zIndex: 100, maxHeight: '280px', overflow: 'auto',
                                 }}>
                                     {switcherGroups(domainList).map(([heading, items]) => (
                                         <div key={heading ?? 'all'} role="group" aria-label={heading ?? undefined}>
                                             {heading && (
                                                 <div style={{
-                                                    padding: '8px 12px 4px', fontSize: '0.75rem', fontWeight: 500,
+                                                    padding: '8px 8px 4px', fontSize: '0.75rem', fontWeight: 500,
                                                     color: 'var(--color-text-muted)',
                                                 }}>{heading}</div>
                                             )}
@@ -387,11 +382,11 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                                                         onClick={() => { setSelectedDomain(domain.id); setDomainDropdownOpen(false); }}
                                                         title={app ? domain.domain : undefined}
                                                         style={{
-                                                            width: '100%', padding: '8px 12px',
+                                                            width: '100%', padding: '8px', borderRadius: '8px',
                                                             display: 'flex', alignItems: 'center', gap: '8px',
                                                             background: selectedDomain === domain.id ? 'var(--color-bg-hover)' : 'transparent',
                                                             border: 'none', textAlign: 'left', cursor: 'pointer',
-                                                            fontSize: '0.8125rem', color: selectedDomain === domain.id ? 'var(--color-accent-primary)' : 'var(--color-text-primary)',
+                                                            fontSize: '0.875rem', fontWeight: selectedDomain === domain.id ? 600 : 400, color: 'var(--color-text-primary)',
                                                         }}
                                                     >
                                                         <Icon size={14} style={{ flexShrink: 0, color: 'var(--color-text-muted)' }} aria-hidden="true" />
@@ -399,7 +394,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                                                             {(app && domain.name) || domain.domain}
                                                         </span>
                                                         {domain.paused && (
-                                                            <span style={{ fontSize: '0.6875rem', color: 'var(--color-text-muted)' }}>Paused</span>
+                                                            <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Paused</span>
                                                         )}
                                                     </button>
                                                 );
@@ -410,11 +405,11 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                                         href="/dashboard/domains/new"
                                         onClick={() => setDomainDropdownOpen(false)}
                                         style={{
-                                            display: 'block', padding: '8px 12px',
-                                            borderTop: '1px solid var(--color-border)',
-                                            color: 'var(--color-accent-primary)', fontSize: '0.8125rem',
+                                            display: 'flex', alignItems: 'center', gap: '8px',
+                                            padding: '8px', borderRadius: '8px',
+                                            color: 'var(--color-text-primary)', fontSize: '0.875rem', fontWeight: 600,
                                         }}
-                                    >+ Add website or app</Link>
+                                    ><Plus size={14} aria-hidden="true" /> Add website or app</Link>
                                 </div>
                             )}
                         </div>
@@ -424,20 +419,20 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                 {/* Navigation */}
                 <nav className="no-scrollbar" style={{
                     flex: 1, overflowY: 'auto', overflowX: 'hidden',
-                    padding: (sidebarCollapsed && !isMobile) ? '8px 4px' : '8px 0',
+                    padding: (sidebarCollapsed && !isMobile) ? '8px' : '8px 12px 16px',
                 }}>
                     {nav.map(section => (
                         <div
                             key={section.label || 'main'}
                             role="group"
                             aria-label={section.label || undefined}
-                            style={{ display: 'flex', flexDirection: 'column', gap: '2px', marginTop: section.label ? 20 : 0 }}
+                            style={{ display: 'flex', flexDirection: 'column', gap: '2px', marginTop: section.label ? 16 : 0 }}
                         >
                             {section.label && ((sidebarCollapsed && !isMobile) ? (
-                                <div aria-hidden="true" style={{ height: 1, margin: '0 8px 6px', background: 'var(--color-sidebar-border)' }} />
+                                <div aria-hidden="true" style={{ height: 1, margin: '0 8px 8px', background: 'var(--color-sidebar-border)' }} />
                             ) : (
                                 <div style={{
-                                    padding: '0 12px 6px', fontSize: '0.75rem', fontWeight: 500,
+                                    padding: '0 12px 4px', fontSize: '0.875rem', lineHeight: '20px', fontWeight: 500,
                                     color: 'var(--color-text-muted)',
                                 }}>{section.label}</div>
                             ))}
@@ -474,21 +469,16 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                 <BillingBanner />
 
                 {/* Top Header */}
-                <header className="dash-topbar" style={{
-                    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                    padding: '0 16px', height: '56px',
-                    background: 'var(--color-bg-card)',
-                    borderBottom: '1px solid var(--color-border)',
-                    position: 'sticky', top: 0, zIndex: 40,
-                    gap: '8px',
-                }}>
+                <header className="dash-topbar">
                     {/* Left: hamburger (mobile) + date controls */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: 0 }}>
                         {/* Mobile hamburger */}
                         <button
                             className="dash-hamburger"
                             onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
-                            title="Toggle menu"
+                            title="Open menu"
+                            aria-label="Open menu"
+                            aria-expanded={mobileSidebarOpen}
                         >
                             <Menu size={18} />
                         </button>
@@ -499,30 +489,21 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
                                 className="dash-control"
                                 onClick={() => setDateDropdownOpen(!dateDropdownOpen)}
                                 aria-expanded={dateDropdownOpen}
-                                style={{ color: 'var(--color-text-primary)' }}
                             >
                                 <Calendar size={14} />
                                 <span>{currentDatePreset?.label || 'Date range'}</span>
                                 <ChevronDown size={14} style={{ color: 'var(--color-text-muted)' }} />
                             </button>
                             {dateDropdownOpen && (
-                                <div className="glass-solid" style={{
+                                <div className="pop" style={{
                                     position: 'absolute', top: '100%', left: 0,
-                                    marginTop: '4px', background: 'var(--color-bg-card)',
-                                    border: '1px solid var(--color-border)', borderRadius: '10px',
-                                    boxShadow: 'var(--shadow-md)', zIndex: 100, minWidth: '150px',
+                                    marginTop: '4px', padding: '4px', zIndex: 100, minWidth: '176px',
                                 }}>
                                     {datePresets.map(preset => (
                                         <button
                                             key={preset.value}
                                             onClick={() => { setDateRange(preset.value); setDateDropdownOpen(false); }}
-                                            style={{
-                                                width: '100%', padding: '8px 12px',
-                                                background: dateRange === preset.value ? 'var(--color-bg-hover)' : 'transparent',
-                                                border: 'none', textAlign: 'left', cursor: 'pointer',
-                                                fontSize: '0.8125rem',
-                                                color: dateRange === preset.value ? 'var(--color-accent-primary)' : 'var(--color-text-primary)',
-                                            }}
+                                            className={`menu-item${dateRange === preset.value ? ' is-active' : ''}`}
                                         >{preset.label}</button>
                                     ))}
                                 </div>

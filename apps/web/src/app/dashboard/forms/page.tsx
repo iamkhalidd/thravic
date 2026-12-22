@@ -106,7 +106,7 @@ export default function FormsPage() {
                             placeholder="Search forms…"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            style={{ padding: '6px 10px 6px 30px', fontSize: '0.8125rem' }}
+                            style={{ padding: '6px 10px 6px 30px', fontSize: '0.875rem' }}
                         />
                     </label>
                 }

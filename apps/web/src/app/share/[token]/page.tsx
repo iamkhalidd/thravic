@@ -66,21 +66,21 @@ export default function SharedDashboardPage() {
         );
     }
 
-    const accent = data?.brand.color || 'var(--color-primary)';
+    const accent = data?.brand.color || 'var(--brand)';
     const o = data?.overview;
 
     return (
         <div style={{ minHeight: '100vh', background: 'var(--color-bg-primary)' }}>
-            <header style={{ borderTop: `4px solid ${accent}`, borderBottom: '1px solid var(--color-border)', background: 'var(--color-bg-secondary)' }}>
+            <header style={{ borderBottom: '1px solid var(--color-border)', background: 'var(--color-bg-card)' }}>
                 <div style={{ maxWidth: 1120, margin: '0 auto', padding: '16px', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
                     {data?.brand.logoUrl
                         // eslint-disable-next-line @next/next/no-img-element
                         ? <img src={data.brand.logoUrl} alt={data.brand.name || 'Logo'} style={{ maxHeight: 40, maxWidth: 180, objectFit: 'contain' }} />
-                        : data?.brand.name && <span style={{ fontWeight: 600, fontSize: '1rem', color: accent }}>{data.brand.name}</span>}
+                        : data?.brand.name && <span style={{ fontWeight: 600, fontSize: '1rem', color: data.brand.color || 'var(--brand-text)' }}>{data.brand.name}</span>}
                     <div style={{ flex: 1, minWidth: 0 }}>
                         <h1 style={{ margin: 0, fontSize: '1.25rem' }}>{data?.site.name || ' '}</h1>
                         {data && data.site.name !== data.site.domain && (
-                            <div style={{ fontSize: '0.8125rem', color: 'var(--color-text-secondary)' }}>{data.site.domain}</div>
+                            <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>{data.site.domain}</div>
                         )}
                     </div>
                     <div role="group" aria-label="Period" style={{ display: 'flex', gap: 4 }}>
@@ -88,7 +88,7 @@ export default function SharedDashboardPage() {
                             <button
                                 key={p}
                                 className={`btn ${p === days ? 'btn-primary' : 'btn-secondary'}`}
-                                style={{ padding: '6px 12px', fontSize: '0.8125rem', ...(p === days ? { background: accent, borderColor: accent } : {}) }}
+                                style={p === days ? { background: accent, borderColor: accent } : undefined}
                                 aria-pressed={p === days}
                                 onClick={() => setDays(p)}
                             >
@@ -99,7 +99,7 @@ export default function SharedDashboardPage() {
                 </div>
             </header>
 
-            <main style={{ maxWidth: 1120, margin: '0 auto', padding: '20px 16px 40px' }} className="page-stack">
+            <main style={{ maxWidth: 1120, margin: '0 auto', padding: '24px 16px 40px' }} className="page-stack">
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
                     <StatCard label="Visitors" icon={Users} loading={!o} value={o?.visitors.toLocaleString()} change={o && change(o.visitors, o.visitorsBefore)} hint={`vs the ${days} days before`} />
                     <StatCard label="Page views" icon={Eye} loading={!o} value={o?.pageviews.toLocaleString()} />
@@ -221,7 +221,7 @@ function SharedRecordings({ token }: { token: string }) {
             height={160}
         >
             {open && (
-                <div style={{ padding: '0 20px 16px' }}>
+                <div style={{ padding: '0 24px 16px' }}>
                     <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
                         <button className="btn btn-ghost" onClick={() => setOpen(null)}><X size={14} /> Close</button>
                     </div>
@@ -232,23 +232,23 @@ function SharedRecordings({ token }: { token: string }) {
                             : <div className="empty-note">This recording can&apos;t be replayed here.</div>}
                 </div>
             )}
-            {error && <p role="alert" style={{ color: 'var(--color-error)', fontSize: '0.8125rem', padding: '0 20px' }}>{error}</p>}
+            {error && <p role="alert" style={{ color: 'var(--color-error)', fontSize: '0.875rem', padding: '0 24px' }}>{error}</p>}
             {list && (list.length ? (
                 <ul style={{ listStyle: 'none', margin: 0, padding: 0, borderTop: '1px solid var(--color-border)' }}>
                     {list.map((r, i) => (
-                        <li key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 20px', borderTop: i ? '1px solid var(--color-border)' : undefined, fontSize: '0.8125rem', flexWrap: 'wrap' }}>
+                        <li key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 24px', borderTop: i ? '1px solid var(--color-border)' : undefined, fontSize: '0.875rem', flexWrap: 'wrap' }}>
                             <Video size={14} aria-hidden="true" style={{ color: 'var(--color-text-secondary)' }} />
                             <span style={{ flex: '1 1 220px', minWidth: 0, overflowWrap: 'anywhere' }}>{r.url || 'Unknown page'}</span>
                             <span style={{ color: 'var(--color-text-secondary)' }}>
                                 {r.startedAt ? new Date(r.startedAt).toLocaleString() : ''} · {duration(r.duration ?? 0)}{r.device ? ` · ${r.device}` : ''}
                             </span>
-                            <button className="btn btn-secondary" style={{ padding: '4px 10px', fontSize: '0.8125rem' }} onClick={() => play(r.id)}>Watch</button>
+                            <button className="btn btn-secondary" style={{ padding: '4px 12px' }} onClick={() => play(r.id)}>Watch</button>
                         </li>
                     ))}
                 </ul>
-            ) : <div className="empty-note" style={{ padding: '0 20px 20px' }}>No recordings in this period.</div>)}
+            ) : <div className="empty-note" style={{ padding: '0 24px 24px' }}>No recordings in this period.</div>)}
             {total > pageSize && (
-                <div style={{ display: 'flex', justifyContent: 'center', gap: 8, padding: '12px 20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'center', gap: 8, padding: '12px 24px' }}>
                     <button className="btn btn-secondary" disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button>
                     <button className="btn btn-secondary" disabled={page * pageSize >= total} onClick={() => setPage(page + 1)}>Next</button>
                 </div>

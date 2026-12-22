@@ -1,6 +1,5 @@
 'use client';
 
-import { useId } from 'react';
 import {
     Area, CartesianGrid, ComposedChart, Line, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
@@ -47,7 +46,6 @@ export function TimeSeriesChart({
     unit, annotateBest = true, bestLabel = 'Best day', hint = 'Hover the chart for any day', band,
 }: Props) {
     const colors = useChartColors();
-    const gradientId = useId().replace(/:/g, '');
     // Comparison series share the neutral grey, so each gets its own dash
     // pattern to stay distinguishable where they overlap.
     const DASHES = ['5 4', '1 3', '8 3 2 3'];
@@ -79,12 +77,6 @@ export function TimeSeriesChart({
             <div style={{ height }}>
                 <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart data={data} margin={{ top: showBest ? 30 : 8, right: 12, bottom: 0, left: 0 }}>
-                        <defs>
-                            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor={lead?.color} stopOpacity={0.2} />
-                                <stop offset="100%" stopColor={lead?.color} stopOpacity={0} />
-                            </linearGradient>
-                        </defs>
                         <CartesianGrid vertical={false} stroke={colors.grid} />
                         {band && (
                             <Area
@@ -162,7 +154,8 @@ export function TimeSeriesChart({
                                 stroke={lead.color}
                                 strokeWidth={lead.muted ? 1.5 : 2.5}
                                 strokeDasharray={lead.dash}
-                                fill={lead.muted ? 'transparent' : `url(#${gradientId})`}
+                                fill={lead.color}
+                                fillOpacity={lead.muted ? 0 : 0.08}
                                 activeDot={{ r: 5, strokeWidth: 2, stroke: colors.surface }}
                                 dot={false}
                                 isAnimationActive={false}
@@ -191,16 +184,19 @@ export function TimeSeriesChart({
                                 stroke={colors.surface}
                                 strokeWidth={2}
                                 ifOverflow="visible"
-                                label={(props: { viewBox?: { cx?: number; cy?: number; x?: number; y?: number } }) => {
+                                label={(props: { viewBox?: { cx?: number; cy?: number; x?: number; y?: number }; }) => {
                                     const vb = props.viewBox ?? {};
                                     const cx = vb.cx ?? vb.x ?? 0;
                                     const cy = vb.cy ?? vb.y ?? 0;
                                     const text = `${bestLabel} · ${formatValue(Number(best[lead.key]))}`;
                                     const w = text.length * 6.4 + 18;
+                                    // Near either end the label slides inwards so it is never cut off.
+                                    const at = data.indexOf(best) / Math.max(1, data.length - 1);
+                                    const left = cx - w * Math.min(0.95, Math.max(0.05, at));
                                     return (
                                         <g pointerEvents="none">
-                                            <rect x={cx - w / 2} y={cy - 30} width={w} height={20} rx={10} fill={colors.text} />
-                                            <text x={cx} y={cy - 16.5} textAnchor="middle" fontSize={11} fontWeight={600} fill={colors.surface}>{text}</text>
+                                            <rect x={left} y={cy - 30} width={w} height={20} rx={10} fill={colors.text} />
+                                            <text x={left + w / 2} y={cy - 16.5} textAnchor="middle" fontSize={11} fontWeight={600} fill={colors.surface}>{text}</text>
                                         </g>
                                     );
                                 }}

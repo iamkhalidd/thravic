@@ -24,7 +24,7 @@ const SEGMENTS: { value: VisitorSegment | null; label: string }[] = [
 
 const segmentButton = { display: 'inline-flex', alignItems: 'center', gap: 6 } as const;
 
-const BAND_BADGE: Record<ScoreBand, string> = { high: 'badge badge-success', medium: 'badge badge-orange', low: 'badge' };
+const BAND_BADGE: Record<ScoreBand, string> = { high: 'badge badge-success', medium: 'badge badge-brand', low: 'badge' };
 const RISK_BADGE: Record<ScoreBand, string> = { high: 'badge badge-error', medium: 'badge badge-warning', low: 'badge' };
 
 // What each of the conversion model's inputs means, for "converters tend to..."
@@ -395,7 +395,7 @@ function Profile({ domainId, visitorId, app, onBack }: { domainId: string; visit
                                         <td className="num">{session.pageviews}</td>
                                         <td style={{ paddingRight: 20, textAlign: 'right', whiteSpace: 'nowrap' }}>
                                             {session.recordingId && !app && (
-                                                <Link href={`/dashboard/sessions?recording=${session.recordingId}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.8125rem' }}>
+                                                <Link href={`/dashboard/sessions?recording=${session.recordingId}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.875rem' }}>
                                                     <Video size={14} aria-hidden="true" /> Watch
                                                 </Link>
                                             )}
@@ -423,7 +423,7 @@ function Profile({ domainId, visitorId, app, onBack }: { domainId: string; visit
                                     borderTop: newSession ? '1px dashed var(--color-border)' : undefined,
                                 }}>
                                     <Icon size={14} aria-hidden="true" style={{ color: style.color, marginTop: 3, flexShrink: 0 }} />
-                                    <div style={{ flex: 1, minWidth: 0, fontSize: '0.8125rem' }}>
+                                    <div style={{ flex: 1, minWidth: 0, fontSize: '0.875rem' }}>
                                         <span style={{ color: 'var(--color-text-secondary)' }}>{style.label} </span>
                                         <span style={{ fontWeight: 500, wordBreak: 'break-word' }}>
                                             {item.type === 'pageview' ? path(item.label) : item.label}

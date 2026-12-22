@@ -64,7 +64,7 @@ export function ScriptInstallation({ script }: ScriptInstallationProps) {
     return (
         <div style={{ marginTop: 'var(--space-md)' }}>
             {/* Platform picker */}
-            <p id="install-platform-label" style={{ margin: '0 0 var(--space-xs)', fontSize: '0.8125rem', color: 'var(--color-text-muted)' }}>
+            <p id="install-platform-label" style={{ margin: '0 0 var(--space-xs)', fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
                 Where is your site built?
             </p>
             <div role="group" aria-labelledby="install-platform-label" style={{
@@ -95,7 +95,7 @@ export function ScriptInstallation({ script }: ScriptInstallationProps) {
                             borderRadius: 'var(--radius-sm)',
                             color: platform === tab.id ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
                             cursor: 'pointer',
-                            fontSize: '0.8125rem',
+                            fontSize: '0.875rem',
                             fontWeight: platform === tab.id ? 600 : 400,
                             transition: 'all 0.15s',
                             whiteSpace: 'nowrap',
@@ -118,7 +118,7 @@ export function ScriptInstallation({ script }: ScriptInstallationProps) {
                     background: 'var(--color-bg-secondary)',
                     border: '1px solid var(--color-border)',
                     borderRadius: 'var(--radius-md)',
-                    fontSize: '0.8125rem',
+                    fontSize: '0.875rem',
                     color: 'var(--color-text-secondary)',
                 }}>
                     <Info size={16} style={{ flexShrink: 0, marginTop: '1px' }} />
@@ -137,7 +137,7 @@ export function ScriptInstallation({ script }: ScriptInstallationProps) {
             )}
 
             {platform === 'wordpress' && (
-                <p style={{ margin: '0 0 var(--space-xs)', fontSize: '0.8125rem', color: 'var(--color-text-muted)' }}>
+                <p style={{ margin: '0 0 var(--space-xs)', fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
                     Your tracking ID
                 </p>
             )}
@@ -169,7 +169,7 @@ export function ScriptInstallation({ script }: ScriptInstallationProps) {
                         top: 'var(--space-sm)',
                         right: 'var(--space-sm)',
                         padding: 'var(--space-xs) var(--space-sm)',
-                        fontSize: '0.8rem',
+                        fontSize: '0.875rem',
                     }}
                 >
                     {copied ? <Check size={14} /> : <Copy size={14} />}

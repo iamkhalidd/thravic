@@ -216,7 +216,7 @@ export default function NewFunnelPage() {
                         onClick={addStep}
                         className="btn btn-secondary"
                         disabled={steps.length >= 10}
-                        style={{ padding: '6px 10px', fontSize: '0.8125rem' }}
+                        style={{ padding: '6px 10px', fontSize: '0.875rem' }}
                     >
                         <Plus size={14} />
                         Add step
@@ -361,7 +361,7 @@ export default function NewFunnelPage() {
 const labelStyle: React.CSSProperties = {
     display: 'block',
     marginBottom: 6,
-    fontSize: '0.8125rem',
+    fontSize: '0.875rem',
     fontWeight: 500,
     color: 'var(--color-text-secondary)',
 };
